@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SaidBid Gold — голда и Gold Pass Standoff 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0a0f;--card:#14141d;--line:#2a2a38;--text:#f4f1e8;--muted:#9d9aa8;--gold:#ffc53d;--gold2:#ff8a1f}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:radial-gradient(900px 500px at 80% -10%,#3a2606 0,transparent 70%),radial-gradient(700px 500px at -10% 40%,#1b1240 0,transparent 70%),var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
+h1,h2,h3,.logo{font-family:Unbounded,system-ui,sans-serif;line-height:1.2}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+.shine{background:linear-gradient(100deg,var(--gold2),var(--gold),#fff3c4,var(--gold),var(--gold2));background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 5s linear infinite}
+@keyframes shine{to{background-position:-250% 0}}
+header{position:sticky;top:0;z-index:5;background:#0a0a0fd9;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:max-content}
+.avatar{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;font:800 15px Unbounded,sans-serif;color:#17100a;background:radial-gradient(circle at 30% 25%,#fff3c4 0,#ffc53d 42%,#b86b06 100%);border:2px solid #ffe29a;box-shadow:0 0 20px #ffbd3c55}
+.brand-name{font:800 17px Unbounded,sans-serif}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{padding:7px 12px;border-radius:10px;color:var(--muted);font-weight:600;font-size:14px;white-space:nowrap}
+nav a.on{background:var(--card);color:var(--gold)}
+.badge{display:inline-block;min-width:20px;padding:0 6px;margin-left:5px;border-radius:20px;background:var(--gold);color:#111;font-size:12px;text-align:center}
+.page{display:none;padding:40px 0 60px;animation:in .4s ease}
+.page.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+.btn{display:inline-block;border:0;cursor:pointer;border-radius:14px;padding:14px 22px;font:800 15px Manrope,sans-serif;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17100a;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 28px #ff9d2a55}
+.btn.ghost{background:var(--card);color:var(--text);border:1px solid var(--line)}
+.card{background:linear-gradient(160deg,#1c1b2a,#0f0f17);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.2s}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+h2{font-size:clamp(24px,4vw,34px);margin-bottom:22px}
+.muted{color:var(--muted)}
+.price{font:800 30px Unbounded,sans-serif;color:var(--gold);margin:12px 0}
+.profile{display:flex;align-items:center;gap:14px;margin:0 0 22px;padding:14px 16px;border:1px solid #ffc53d55;border-radius:18px;background:linear-gradient(110deg,#ffc53d16,#8b5cff12)}
+.profile .avatar{width:56px;height:56px;font-size:18px;flex:none}
+.profile strong{display:block;font:800 14px Unbounded,sans-serif}
+.profile small{color:var(--muted)}
+.bonus-card{border:1px solid #ffc53d88;background:linear-gradient(135deg,#2b210e,#17131b);border-radius:20px;padding:20px}
+.bonus-card h3{color:var(--gold);margin-bottom:8px}
+.bonus-value{font:800 26px Unbounded,sans-serif;color:var(--gold);margin:8px 0}
+.kicker{display:inline-block;border:1px solid #ffc53d66;background:#ffc53d14;color:var(--gold);border-radius:30px;padding:5px 14px;font-size:12px;font-weight:800;letter-spacing:2px;margin-bottom:16px}
+.ticker{overflow:hidden;white-space:nowrap;margin:0 calc(50% - 50vw);background:linear-gradient(90deg,var(--gold2),var(--gold),var(--gold2));color:#17100a;font:800 14px Unbounded,sans-serif;padding:10px 0;transform:rotate(-1.5deg)}
+.ticker div{display:inline-block;animation:tick 18s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+.stage{position:relative}
+.stage::before,.stage::after{content:"";position:absolute;inset:4% 8%;border:1px dashed #ffc53d55;border-radius:50%;animation:spin 20s linear infinite}
+.stage::after{inset:-6% -2%;border-color:#8b5cff55;animation-direction:reverse;animation-duration:30s}
+@keyframes spin{to{transform:rotate(360deg)}}
+.art{height:120px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;justify-content:center;font:800 34px Unbounded,sans-serif;color:#17100a;background:repeating-linear-gradient(135deg,#ffffff22 0 10px,transparent 10px 22px),linear-gradient(135deg,var(--gold),var(--gold2))}
+.top2 .art{color:#fff;background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#8b5cff,#ff5c8a)}
+ul.inc{list-style:none;margin:10px 0}
+ul.inc li::before{content:"✔ ";color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.3fr 1fr;gap:30px;align-items:center;margin-bottom:46px}
+h1{text-transform:uppercase;font-size:clamp(32px,6vw,58px);letter-spacing:-1px;margin-bottom:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.coin{width:min(280px,70vw);margin:auto;display:block;filter:drop-shadow(0 0 50px #ff9d2a66);animation:float 4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px) rotate(6deg)}}
+input{width:100%;background:#0c0c12;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:13px 14px;font:600 16px Manrope,sans-serif;outline:0}
+input:focus{border-color:var(--gold)}
+input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);margin:18px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button,.qty button{cursor:pointer;background:#0c0c12;color:var(--text);border:1px solid var(--line);border-radius:30px;padding:8px 16px;font:600 14px Manrope,sans-serif}
+.calc{max-width:560px}
+.err{color:#ff7b6b;min-height:24px;font-size:14px}
+.pass .tag{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:30px;padding:2px 12px;font-size:12px;font-weight:800;margin-bottom:14px}
+.pass.top2{border-color:#ffc53d88;box-shadow:0 0 50px #ff9d2a22}
+.steps{counter-reset:s}
+.steps .card::before{counter-increment:s;content:counter(s);display:block;font:800 40px Unbounded,sans-serif;color:var(--gold)}
+.item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--line)}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:34px;height:34px;border-radius:10px;padding:0;font-size:18px}
+.fields{display:grid;gap:10px;margin:18px 0;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+#order{white-space:pre-wrap;background:#0c0c12;border:1px dashed var(--line);border-radius:12px;padding:14px;font-size:14px;margin-top:18px;user-select:all}
+.ticket{margin-top:22px;border:2px dashed #ffc53d88;border-radius:18px;background:#0b0b11;overflow:hidden}
+.ticket b{display:block;background:var(--gold);color:#17100a;padding:10px 16px;font:800 13px Unbounded,sans-serif}
+.ticket #order{border:0;margin:0;background:none;font:600 14px/1.8 ui-monospace,monospace;padding:16px}
+input.bad{border-color:#ff6b5c;box-shadow:0 0 0 3px #ff6b5c33}
+.cartbar{position:fixed;right:16px;bottom:16px;z-index:6}
+.cartbar[hidden]{display:none}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150px);background:var(--gold);color:#111;font-weight:800;padding:12px 20px;border-radius:14px;transition:transform .3s;z-index:9;visibility:hidden;max-width:90vw;text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+footer{border-top:1px solid var(--line);padding:24px 0;font-size:13px}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#ffc53d12 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,#ffc53d12 1px,transparent 1px) 0 0/44px 44px;mask:linear-gradient(#000,transparent 85%);animation:grid 6s linear infinite}
+@keyframes grid{to{background-position:0 44px,44px 0}}
+@media(max-width:720px){
+header{background:#0a0a0ff5;backdrop-filter:none;padding-top:env(safe-area-inset-top)}
+.top{justify-content:space-between}
+.brand-name{font-size:14px}
+.avatar{width:40px;height:40px}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:22px;background:#15141ff7;border:1px solid #ffc53d55;box-shadow:0 10px 40px #000c,0 0 30px #ff9d2a33}
+nav a{position:relative;display:flex;flex-direction:column;align-items:center;padding:7px 0;font-size:10px;border-radius:16px}
+nav a::before{font-size:19px;line-height:1.3}
+nav a[href="#home"]::before{content:"🏠"}
+nav a[href="#gold"]::before{content:"🪙"}
+nav a[href="#pass"]::before{content:"🎫"}
+nav a[href="#how"]::before{content:"❓"}
+nav a[href="#contacts"]::before{content:"💬"}
+nav a[href="#cart"]::before{content:"🛒"}
+nav a.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17100a}
+nav .badge{position:absolute;top:2px;right:4px;background:#ff4d6d;color:#fff;margin:0}
+main{padding-bottom:90px}
+footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.page{padding-top:26px}
+.hero{text-align:center;grid-template-columns:1fr;gap:36px}
+.row{justify-content:center}
+.row .btn{width:100%;text-align:center;padding:17px}
+.coin{width:62vw}
+.chips{display:grid;grid-template-columns:repeat(3,1fr)}
+.chips button{padding:12px 0}
+#addGold,.pass .btn{width:100%;padding:17px}
+.cartbar{left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center}
+#toast{bottom:calc(160px + env(safe-area-inset-bottom));width:max-content}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap top">
+<a class="brand" href="#home" aria-label="SaidBid Gold — главная">
+<span class="avatar">SB</span>
+<span class="brand-name shine">SaidBid GOLD</span>
+</a>
+<nav>
+<a href="#home">Главная</a>
+<a href="#gold">Голда</a>
+<a href="#pass">Gold Pass</a>
+<a href="#how">Инфо</a>
+<a href="#contacts">Контакты</a>
+<a href="#cart">Корзина<span class="badge" id="count">0</span></a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<section class="page on" id="p-home">
+<div class="profile">
+<span class="avatar">SB</span>
+<span><strong>SaidBidGold</strong><small>Магазин голды и Gold Pass для Standoff 2</small></span>
+</div>
+
+<div class="hero">
+<div>
+<span class="kicker">🔥 ДЕШЕВЛЕ, ЧЕМ В ИГРЕ</span>
+<h1>Голда для <span class="shine">Standoff 2</span></h1>
+<p class="muted">100 голды = 100 ₽. Заявки принимаем от 100 голды. Gold Pass тоже здесь.</p>
+<div class="row">
+<a class="btn" href="#gold">Купить голду</a>
+<a class="btn ghost" href="#pass">Gold Pass</a>
+</div>
+</div>
+<div class="stage">
+<svg class="coin" viewBox="0 0 200 200" aria-hidden="true">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0b0"/><stop offset=".5" stop-color="#ffc53d"/><stop offset="1" stop-color="#c76a00"/></linearGradient></defs>
+<circle cx="100" cy="100" r="96" fill="url(#g)"/>
+<circle cx="100" cy="100" r="74" fill="#b86b06"/>
+<circle cx="100" cy="100" r="68" fill="url(#g)"/>
+<path d="M100 52l13 33 35 2-27 22 9 34-30-19-30 19 9-34-27-22 35-2z" fill="#8a4b00"/>
+</svg>
+</div>
+</div>
+
+<div class="ticker"><div>★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS 1000 ₽ ★ PASS + 10 УРОВНЕЙ 1500 ₽ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS 1000 ₽ ★ PASS + 10 УРОВНЕЙ 1500 ₽ ★</div></div>
+
+<div class="grid" style="margin-top:40px">
+<div class="card"><h3>🔥 Дешевле, чем в игре</h3><p class="muted">1 ₽ за 1 голду, сумма считается сразу.</p></div>
+<div class="card"><h3>Удобный заказ</h3><p class="muted">Telegram, WhatsApp или MAX — как тебе проще.</p></div>
+<div class="card"><h3>Напрямую</h3><p class="muted">Заявку принимает владелец — SaidBid.</p></div>
+
+<div class="bonus-card">
+<h3>🎁 Бонусная программа</h3>
+<div class="bonus-value">5% бонусами</div>
+<p class="muted">За покупку начисляется 5% от суммы заказа бонусами. 1 бонус = 1 ₽. Бонусы начисляются после подтверждения оплаты владельцем и могут использоваться для следующих заказов.</p>
+</div>
+
+<div class="card">
+<h3>Комиссия рынка — 20%</h3>
+<p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p>
+</div>
+</div>
+</section>
+
+<section class="page" id="p-gold">
+<h2>Купить <span class="shine">голду</span></h2>
+<div class="card calc">
+<label for="amount">Сколько голды нужно (от 100)</label>
+<input id="amount" type="number" min="100" step="1" value="500" inputmode="numeric">
+<input id="range" type="range" min="100" max="10000" step="100" value="500" aria-label="Количество голды">
+<div class="chips" id="chips"></div>
+<div class="price" id="sum">500 ₽</div>
+<p class="err" id="err"></p>
+<button class="btn" id="addGold">Добавить в корзину</button>
+</div>
+</section>
+
+<section class="page" id="p-pass">
+<h2>Battle Pass — <span class="shine">Gold Pass</span></h2>
+<div class="grid">
+<div class="card pass">
+<div class="art">PASS</div>
+<span class="tag">БАЗОВЫЙ</span>
+<h3>Gold Pass</h3>
+<ul class="inc"><li>Обычный Gold Pass</li></ul>
+<div class="price">1 000 ₽</div>
+<button class="btn" data-add="pass">В корзину</button>
+</div>
+<div class="card pass top2">
+<div class="art">PASS +10</div>
+<span class="tag">+10 УРОВНЕЙ</span>
+<h3>Gold Pass + 10 уровней</h3>
+<ul class="inc"><li>Gold Pass</li><li>10 уровней сразу</li></ul>
+<div class="price">1 500 ₽</div>
+<button class="btn" data-add="pass10">В корзину</button>
+</div>
+</div>
+</section>
+
+<section class="page" id="p-how">
+<h2>Как <span class="shine">купить</span></h2>
+<div class="grid steps">
+<div class="card"><h3>Выбери товар</h3><p class="muted">Голду или Gold Pass — и добавь в корзину.</p></div>
+<div class="card"><h3>Отправь заявку</h3><p class="muted">В корзине укажи ник и ID, выбери мессенджер.</p></div>
+<div class="card"><h3>Оплати и получи</h3><p class="muted">SaidBid ответит, подскажет как оплатить и получить заказ.</p></div>
+</div>
+</section>
+
+<section class="page" id="p-contacts">
+<h2>Контакты <span class="shine">SaidBid</span></h2>
+<div class="grid">
+<div class="card"><h3>Telegram</h3><p class="muted">@Saidbid</p><div class="row"><a class="btn" href="https://t.me/Saidbid" target="_blank" rel="noopener">Написать</a></div></div>
+<div class="card"><h3>WhatsApp</h3><p class="muted">8 989 783-66-88</p><div class="row"><a class="btn" href="https://wa.me/79897836688" target="_blank" rel="noopener">Написать</a></div></div>
+<div class="card"><h3>MAX</h3><p class="muted">8 989 783-66-88 — найди по номеру</p><div class="row"><button class="btn" data-copy="89897836688">Скопировать номер</button></div></div>
+</div>
+</section>
+
+<section class="page" id="p-cart">
+<h2>Твоя <span class="shine">корзина</span></h2>
+<div class="card" id="empty">
+<p class="muted">Пока пусто.</p>
+<div class="row"><a class="btn" href="#gold">Выбрать голду</a></div>
+</div>
+<div class="card" id="full" hidden>
+<div id="items"></div>
+<div class="price" id="total"></div>
+<div class="fields">
+<input id="pid" placeholder="Твой ID в Standoff 2 (обязательно)" aria-label="ID в Standoff 2" maxlength="20" inputmode="numeric">
+<input id="nick" placeholder="Ник в игре" maxlength="40">
+</div>
+<div class="row">
+<a class="btn" id="tg" target="_blank" rel="noopener">Заказать в Telegram</a>
+<a class="btn" id="wa" target="_blank" rel="noopener">Заказать в WhatsApp</a>
+<button class="btn ghost" id="max">Скопировать для MAX</button>
+</div>
+<p class="muted" style="margin-top:12px">Для MAX: скопируй заявку, найди номер 8 989 783-66-88 и отправь её.</p>
+<div class="ticket"><b>ГОТОВЫЙ ТЕКСТ ЗАЯВКИ</b><div id="order"></div></div>
+<div class="row"><button class="btn ghost" id="copyOrder">Скопировать текст</button></div>
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="wrap muted">© SaidBid Gold. <span style="color:#22c55e;">Официальнный магазн</span> в Standoff 2<span style="color:#22c55e;">✔</span></div>
+</footer>
+
+<a class="btn cartbar" id="bar" href="#cart" hidden></a>
+<div id="toast" role="status"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('ru-RU');
+const P={
+pass:{name:'Gold Pass',price:1000},
+pass10:{name:'Gold Pass + 10 уровней',price:1500}
+};
+const KEY='saidbid-so2-cart';
+let cart={gold:0,pass:0,pass10:0};
+
+try{
+const s=JSON.parse(localStorage.getItem(KEY))||{};
+for(const k in cart)if(Number.isInteger(s[k])&&s[k]>0)cart[k]=s[k];
+}catch(e){}
+
+let timer;
+function toast(t){
+$('toast').textContent=t;
+$('toast').classList.add('on');
+clearTimeout(timer);
+timer=setTimeout(()=>$('toast').classList.remove('on'),2200);
+}
+
+function copy(t){
+const fail=()=>toast('Не вышло скопировать — выдели текст вручную');
+try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),fail)}
+catch(e){fail()}
+}
+
+const total=()=>cart.gold+cart.pass*P.pass.price+cart.pass10*P.pass10.price;
+
+function orderText(){
+const l=[
+'🟡 ЗАЯВКА — SaidBid GOLD',
+'Игра: Standoff 2',
+'',
+'🆔 ID: '+($('pid').value.trim()||'(впиши свой ID)')
+];
+
+if($('nick').value.trim())l.push('👤 Ник: '+$('nick').value.trim());
+
+l.push('','📦 Что входит в покупку:');
+
+if(cart.gold)l.push('• Голда: '+fmt(cart.gold)+' — '+fmt(cart.gold)+' ₽');
+if(cart.pass)l.push('• Gold Pass × '+cart.pass+' — '+fmt(cart.pass*P.pass.price)+' ₽');
+if(cart.pass10)l.push('• Gold Pass + 10 уровней × '+cart.pass10+' — '+fmt(cart.pass10*P.pass10.price)+' ₽');
+
+l.push(
+'',
+'💰 Сумма: '+fmt(total())+' ₽',
+'🎁 Бонусы за заказ (5%): '+fmt(Math.floor(total()*0.05))+' бонусов',
+'ℹ️ Комиссию рынка 20% SaidBid Gold берёт на себя.',
+'',
+'Здравствуйте! Хочу оформить заказ.'
+);
+
+return l.join('\n');
+}
+
+function links(){
+const t=orderText();
+const q=encodeURIComponent(t);
+$('order').textContent=t;
+$('tg').href='https://t.me/Saidbid?text='+q;
+$('wa').href='https://wa.me/79897836688?text='+q;
+}
+
+function render(){
+try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
+
+$('count').textContent=(cart.gold?1:0)+cart.pass+cart.pass10;
+$('empty').hidden=total()>0;
+$('full').hidden=!total();
+
+let h='';
+
+if(cart.gold){
+h+='<div class="item"><b>Голда: '+fmt(cart.gold)+'</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0" aria-label="Удалить">×</button></div></div>';
+}
+
+for(const k in P){
+if(cart[k]){
+h+='<div class="item"><b>'+P[k].name+'</b><div class="qty"><button data-k="'+k+'" data-d="-1" aria-label="Меньше">−</button><span>'+cart[k]+'</span><button data-k="'+k+'" data-d="1" aria-label="Больше">+</button><span>'+fmt(cart[k]*P[k].price)+' ₽</span></div></div>';
+}
+}
+
+$('items').innerHTML=h;
+$('total').textContent='Итого: '+fmt(total())+' ₽';
+links();
+bar();
+}
+
+function bar(){
+$('bar').hidden=!total()||location.hash==='#cart';
+$('bar').textContent='🛒 Оформить · '+fmt(total())+' ₽';
+}
+
+function goldValue(){
+const n=Number($('amount').value);
+return Number.isInteger(n)&&n>=100&&n<=1000000?n:0;
+}
+
+function calc(){
+const n=goldValue();
+$('sum').textContent=n?fmt(n)+' ₽':'—';
+$('err').textContent=n?'':'Введи целое число от 100 до 1 000 000';
+$('addGold').disabled=!n;
+if(n)$('range').value=n;
+}
+
+[100,300,500,1000,3000,5000].forEach(n=>{
+const b=document.createElement('button');
+b.textContent=fmt(n);
+b.onclick=()=>{
+$('amount').value=n;
+calc();
+};
+$('chips').append(b);
+});
+
+$('amount').oninput=calc;
+
+$('range').oninput=()=>{
+$('amount').value=$('range').value;
+calc();
+};
+
+$('addGold').onclick=()=>{
+const n=goldValue();
+if(!n)return;
+cart.gold+=n;
+render();
+toast(fmt(n)+' голды в корзине');
+};
+
+$('nick').oninput=$('pid').oninput=links;
+
+function hasId(){
+if($('pid').value.trim())return true;
+$('pid').classList.add('bad');
+$('pid').focus();
+toast('Сначала впиши свой ID');
+return false;
+}
+
+$('pid').addEventListener('input',()=>$('pid').classList.remove('bad'));
+
+$('max').onclick=$('copyOrder').onclick=()=>{
+if(hasId())copy(orderText());
+};
+
+$('tg').onclick=$('wa').onclick=e=>{
+if(!hasId())e.preventDefault();
+};
+
+document.addEventListener('click',e=>{
+const t=e.target;
+
+if(t.dataset.add){
+cart[t.dataset.add]++;
+render();
+toast(P[t.dataset.add].name+' в корзине');
+}
+
+if(t.dataset.copy)copy(t.dataset.copy);
+
+if(t.dataset.k){
+const d=Number(t.dataset.d);
+cart[t.dataset.k]=d?Math.max(0,cart[t.dataset.k]+d):0;
+render();
+}
+});
+
+function route(){
+let h=location.hash.slice(1);
+if(!$('p-'+h))h='home';
+
+document.querySelectorAll('.page').forEach(p=>{
+p.classList.toggle('on',p.id==='p-'+h);
+});
+
+document.querySelectorAll('nav a').forEach(a=>{
+a.classList.toggle('on',a.getAttribute('href')==='#'+h);
+});
+
+bar();
+scrollTo(0,0);
+}
+
+addEventListener('hashchange',route);
+route();
+render();
+calc();
+</script>
+</body>
+</html>
