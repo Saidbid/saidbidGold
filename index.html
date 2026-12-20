@@ -609,45 +609,34 @@ toast('Сначала впиши свой ID');
 return false;
 }
 
+
 $('max').addEventListener('click',async()=>{
-if(!hasId())return;
+  if(!hasId())return;
 
-const tab=window.open('about:blank','_blank');
-const saved=await saveOrder();
+  const tab=window.open('https://max.ru/','_blank');
 
-if(!saved){
-if(tab)tab.close();
-return;
-}
+  const saved=await saveOrder();
+  if(!saved){
+    if(tab)tab.close();
+    return;
+  }
 
-const text=orderText();
+  const text=orderText();
 
-if(tab)tab.location.href='https://max.ru/';
-else location.href='https://max.ru/';
-
-const fallbackCopy=()=>{
-const area=document.createElement('textarea');
-area.value=text;
-area.setAttribute('readonly','');
-area.style.position='fixed';
-area.style.opacity='0';
-document.body.appendChild(area);
-area.select();
-let ok=false;
-try{ok=document.execCommand('copy');}catch(e){}
-area.remove();
-toast(ok?'Заявка скопирована. Вставь её в чат MAX.':'MAX открыт. Не удалось скопировать заявку.');
-};
-
-if(navigator.clipboard&&window.isSecureContext){
-navigator.clipboard.writeText(text).then(
-()=>toast('Заявка скопирована. Вставь её в чат MAX.'),
-fallbackCopy
-);
-}else{
-fallbackCopy();
-}
+  try{
+    await navigator.clipboard.writeText(text);
+    toast('Заявка скопирована! Открой чат MAX и вставь её.');
+  }catch(e){
+    const area=document.createElement('textarea');
+    area.value=text;
+    document.body.appendChild(area);
+    area.select();
+    const ok=document.execCommand('copy');
+    area.remove();
+    toast(ok?'Заявка скопирована! Вставь её в MAX.':'Не удалось скопировать заявку.');
+  }
 });
+
 
 async function openOrderLink(e){
 e.preventDefault();
