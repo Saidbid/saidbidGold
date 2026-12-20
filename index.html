@@ -1027,7 +1027,7 @@ toast('Ошибка: '+e.message);
 
 
 async function changeWalletBalance(direction){
-  if(!currentUser || currentUser.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+  if(!currentUser || emailKey(currentUser)!==ADMIN_EMAIL.toLowerCase()){
     return toast('Нет доступа администратора');
   }
 
@@ -1042,24 +1042,44 @@ async function changeWalletBalance(direction){
   try{
     toast('Обрабатываем операцию...');
 
-    const result=await changeWalletByEmail({
-      email,
-      amount,
-      direction,
-      reason
+    const walletRef=doc(db,'wallets',email);
+
+    const newBalance=await runTransaction(db,async tx=>{
+      const snap=await tx.get(walletRef);
+      const oldBalance=snap.exists()?Number(snap.data().balance)||0:0;
+      const change=direction===1?amount:-amount;
+      const balance=oldBalance+change;
+
+      if(balance<0) throw new Error('Недостаточно голды');
+
+      tx.set(walletRef,{
+        email,
+        balance,
+        updatedAt:serverTimestamp()
+      },{merge:true});
+
+      const historyRef=doc(collection(db,'walletHistory'));
+
+      tx.set(historyRef,{
+        email,
+        amount:change,
+        reason,
+        admin:currentUser.email,
+        createdAt:serverTimestamp()
+      });
+
+      return balance;
     });
 
     $('walletChangeAmount').value='';
     $('walletChangeReason').value='';
-
-    toast('Готово! Баланс пользователя: '+fmt(result.data.balance));
+    toast('Голда начислена! Баланс: '+fmt(newBalance));
 
   }catch(e){
     console.error(e);
     toast('Ошибка: '+(e.message||e.code));
   }
 }
-
 $('withdrawBtn').addEventListener('click',requestWithdrawal);
 $('walletAddBtn').addEventListener('click',()=>changeWalletBalance(1));
 $('walletRemoveBtn').addEventListener('click',()=>changeWalletBalance(-1));
