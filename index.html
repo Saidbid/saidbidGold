@@ -6,14 +6,6 @@
 <title>SaidBid Gold — голда и Gold Pass Standoff 2</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-  <!DOCTYPE html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>SaidBid Gold — голда и Gold Pass Standoff 2</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
-<style>
 :root{--bg:#0a0a0f;--card:#14141d;--line:#2a2a38;--text:#f4f1e8;--muted:#9d9aa8;--gold:#ffc53d;--gold2:#ff8a1f}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:radial-gradient(900px 500px at 80% -10%,#3a2606 0,transparent 70%),radial-gradient(700px 500px at -10% 40%,#1b1240 0,transparent 70%),var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
@@ -130,20 +122,112 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 #toast{bottom:calc(160px + env(safe-area-inset-bottom));width:max-content}
 }
 /* NEW YEAR EDITION */
-body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 80px 120px,#dff5ff 98%,transparent),radial-gradient(1.5px 1.5px at 150px 70px,#fff 98%,transparent),radial-gradient(2px 2px at 220px 180px,#fff 98%,transparent);background-size:260px 220px;animation:snowfall 12s linear infinite}
+body::after{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.55;
+  background-image:
+    radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 80px 120px,#dff5ff 98%,transparent),
+    radial-gradient(1.5px 1.5px at 150px 70px,#fff 98%,transparent),
+    radial-gradient(2px 2px at 220px 180px,#fff 98%,transparent);
+  background-size:260px 220px;
+  animation:snowfall 12s linear infinite;
+}
 @keyframes snowfall{to{background-position:0 220px,0 220px,0 220px,0 220px}}
-.newyear-strip{margin:0 0 24px;padding:11px 16px;text-align:center;border:1px solid #65d6a455;border-radius:14px;background:linear-gradient(100deg,#123b2b,#18251f,#4a171e);color:#eaffef;font-weight:800;letter-spacing:.5px;box-shadow:0 0 24px #20c87818}
+.newyear-strip{
+  margin:0 0 24px;padding:11px 16px;text-align:center;border:1px solid #65d6a455;
+  border-radius:14px;background:linear-gradient(100deg,#123b2b,#18251f,#4a171e);
+  color:#eaffef;font-weight:800;letter-spacing:.5px;box-shadow:0 0 24px #20c87818;
+}
 .newyear-strip span{color:#ffd66b}
-.newyear-lights{height:13px;margin:0 auto 8px;max-width:1080px;border-top:3px solid #386b48;background:radial-gradient(circle at 5% 0,#ff5b5b 0 4px,transparent 5px),radial-gradient(circle at 20% 0,#ffe16a 0 4px,transparent 5px),radial-gradient(circle at 35% 0,#7de3ff 0 4px,transparent 5px),radial-gradient(circle at 50% 0,#ff6d9d 0 4px,transparent 5px),radial-gradient(circle at 65% 0,#ffe16a 0 4px,transparent 5px),radial-gradient(circle at 80% 0,#7de3ff 0 4px,transparent 5px),radial-gradient(circle at 95% 0,#ff5b5b 0 4px,transparent 5px);filter:drop-shadow(0 0 5px #ffe16a88)}
+.newyear-lights{height:13px;margin:0 auto 8px;max-width:1080px;border-top:3px solid #386b48;
+  background:radial-gradient(circle at 5% 0,#ff5b5b 0 4px,transparent 5px),
+  radial-gradient(circle at 20% 0,#ffe16a 0 4px,transparent 5px),
+  radial-gradient(circle at 35% 0,#7de3ff 0 4px,transparent 5px),
+  radial-gradient(circle at 50% 0,#ff6d9d 0 4px,transparent 5px),
+  radial-gradient(circle at 65% 0,#ffe16a 0 4px,transparent 5px),
+  radial-gradient(circle at 80% 0,#7de3ff 0 4px,transparent 5px),
+  radial-gradient(circle at 95% 0,#ff5b5b 0 4px,transparent 5px);
+  filter:drop-shadow(0 0 5px #ffe16a88);
+}
 .pass-card-new{position:relative;overflow:hidden}
 .pass-card-new::after{content:"❄";position:absolute;right:18px;top:10px;color:#d9f3ff66;font-size:28px}
 .pass-card-new .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#176b49,#123b2b)}
 .pass-card-new.featured .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#8b5cff,#c43b67)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Дополнительная адаптация для мобильных экранов */
+html{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{width:100%;min-width:320px;overflow-x:hidden}
+img,svg,video{max-width:100%;height:auto}
+button,a,input,select{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:720px){
+  .wrap{width:100%;max-width:100%;padding-left:14px;padding-right:14px}
+  .top{gap:8px;align-items:center}
+  .brand{min-width:0}
+  .brand-name{font-size:clamp(11px,3.5vw,14px)}
+  nav{grid-template-columns:repeat(7,minmax(0,1fr));left:7px;right:7px;gap:2px;padding:5px}
+  nav a{min-width:0;white-space:normal;overflow-wrap:anywhere;font-size:clamp(8px,2.4vw,10px);line-height:1.15;padding:6px 1px}
+  nav a::before{font-size:clamp(15px,4.5vw,19px)}
+  nav .badge{font-size:9px;min-width:15px;padding:0 3px;right:0;top:0}
+  main{padding-bottom:105px}
+  .page{padding-top:22px;padding-bottom:30px}
+  .hero{grid-template-columns:minmax(0,1fr);gap:22px;margin-bottom:32px;text-align:center}
+  .hero>div{min-width:0}
+  h1{font-size:clamp(28px,9vw,44px);overflow-wrap:anywhere}
+  h2{font-size:clamp(21px,7vw,30px);overflow-wrap:anywhere}
+  .kicker{font-size:10px;letter-spacing:1px}
+  .stage{width:min(75%,260px);margin:0 auto}
+  .coin{width:100%;max-width:240px}
+  .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .card{min-width:0;padding:17px;border-radius:18px}
+  .bonus-card{padding:16px;min-width:0}
+  .price{font-size:clamp(21px,7vw,27px);overflow-wrap:anywhere}
+  .row{gap:9px}
+  .row .btn{width:100%;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal}
+  .fields{grid-template-columns:minmax(0,1fr);gap:10px}
+  input{width:100%;min-width:0;font-size:16px}
+  .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+  .chips button{min-width:0;padding:10px 3px;font-size:12px}
+  .item{align-items:flex-start;gap:8px}
+  .qty{flex-wrap:wrap;justify-content:flex-end;gap:7px}
+  .order-head{align-items:flex-start}
+  .admin-actions{align-items:stretch}
+  .admin-actions select,.admin-actions .btn{min-height:44px;max-width:100%}
+  .ticker{font-size:11px;transform:rotate(-.7deg)}
+  .newyear-strip{font-size:12px;padding:10px 8px}
+  .profile{padding:10px;gap:9px;min-width:0}
+  .profile strong,.profile small{overflow-wrap:anywhere}
+  .cartbar{left:12px;right:12px;bottom:calc(88px + env(safe-area-inset-bottom));width:auto;min-height:48px;display:flex;align-items:center;justify-content:center}
+  #toast{left:12px;right:12px;bottom:calc(150px + env(safe-area-inset-bottom));width:auto;max-width:none;transform:translateY(150px)}
+  #toast.on{transform:translateY(0)}
+  footer{padding-bottom:calc(120px + env(safe-area-inset-bottom))}
+}
+@media(max-width:380px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .brand-name{font-size:11px}
+  .avatar{width:36px;height:36px;font-size:12px}
+  nav{left:5px;right:5px;padding:4px}
+  nav a{font-size:8px}
+  nav a::before{font-size:15px}
+  .card{padding:14px}
+  .bonus-value{font-size:21px}
+  .price{font-size:21px}
+  .chips button{font-size:11px}
+}
+@media(min-width:480px) and (max-width:720px){
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero{grid-template-columns:minmax(0,1.2fr) minmax(130px,.8fr);text-align:left;gap:14px}
+  .hero .row{justify-content:flex-start}
+  .hero .row .btn{width:auto}
+  .stage{width:100%}
+  .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
-  <header>
+
+<header>
 <div class="newyear-lights" aria-hidden="true"></div>
 <div class="wrap top">
 <a class="brand" href="#home" aria-label="SaidBid Gold — главная">
@@ -163,6 +247,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opac
 </header>
 
 <main class="wrap">
+
 <section class="page on" id="p-home">
 <div class="newyear-strip">🎄 <span>SAIDBID GOLD</span> · NEW YEAR EDITION · ❄️ ПРАЗДНИЧНЫЕ ЦЕНЫ</div>
 <div class="profile">
@@ -197,11 +282,13 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opac
 <div class="card"><h3>🔥 Дешевле, чем в игре</h3><p class="muted">1 ₽ за 1 голду, сумма считается сразу.</p></div>
 <div class="card"><h3>Удобный заказ</h3><p class="muted">Telegram, WhatsApp или MAX — как тебе проще.</p></div>
 <div class="card"><h3>Напрямую</h3><p class="muted">Заявку принимает владелец — SaidBid.</p></div>
+
 <div class="bonus-card">
 <h3>🎁 Бонусная программа</h3>
 <div class="bonus-value">+10 голды</div>
 <p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды. Бонус появляется только после того, как администратор подтвердит выполнение заказа.</p>
 </div>
+
 <div class="card">
 <h3>Комиссия рынка — 20%</h3>
 <p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p>
@@ -295,6 +382,7 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opac
 <div id="allOrders" class="muted">Загрузка заказов…</div>
 </div>
 </section>
+
 </main>
 
 <footer>
@@ -379,7 +467,7 @@ for(const k in P){
 }
 
 l.push(
-  '',
+'',
 '━━━━━━━━━━━━━━',
 '💰 ИТОГО К ОПЛАТЕ: '+fmt(total())+' ₽',
 '🎁 Бонусная программа: +10 бонусной голды за каждые 1 000 купленной голды после выполнения заказа.',
@@ -540,7 +628,7 @@ const t=e.target;
 if(t.dataset.add){
 cart[t.dataset.add]++;
 render();
-toast(P[t.dataset.add].name+' в корзину');
+toast(P[t.dataset.add].name+' в корзине');
 }
 
 if(t.dataset.copy)copy(t.dataset.copy);
@@ -591,7 +679,7 @@ function watchUserData(user){
  const q=query(collection(db,'orders'),where('uid','==',user.uid),orderBy('createdAt','desc'));
  stopMyOrders=onSnapshot(q,snap=>{const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));const rows=docs.map(d=>renderOrderCard(d.id,d.data()));$('myOrders').innerHTML=rows.join('')||'<p class="muted">Заказов пока нет. Оформи первую покупку!</p>';},err=>{$('myOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';console.error(err);});
  if(stopWallet)stopWallet();
- stopWallet=onSnapshot(doc(db,'wallets',user.uid),snap=>{const bal=snap.exists()?Number(snap.data().balance)||0:$('bonusBalance').textContent='0';$('bonusBalance').textContent=fmt(bal);},err=>console.error(err));
+ stopWallet=onSnapshot(doc(db,'wallets',user.uid),snap=>{const bal=snap.exists()?Number(snap.data().balance)||0:0;$('bonusBalance').textContent=fmt(bal);},err=>console.error(err));
 }
 function watchAdminOrders(){
  if(stopAllOrders)stopAllOrders();
