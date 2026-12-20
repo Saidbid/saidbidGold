@@ -613,30 +613,25 @@ return false;
 $('max').addEventListener('click',async()=>{
   if(!hasId())return;
 
-  const tab=window.open('https://max.ru/','_blank');
-
   const saved=await saveOrder();
-  if(!saved){
-    if(tab)tab.close();
-    return;
-  }
+  if(!saved)return;
 
   const text=orderText();
 
   try{
     await navigator.clipboard.writeText(text);
-    toast('Заявка скопирована! Открой чат MAX и вставь её.');
   }catch(e){
     const area=document.createElement('textarea');
     area.value=text;
     document.body.appendChild(area);
     area.select();
-    const ok=document.execCommand('copy');
+    document.execCommand('copy');
     area.remove();
-    toast(ok?'Заявка скопирована! Вставь её в MAX.':'Не удалось скопировать заявку.');
   }
-});
 
+  window.open('https://max.ru/','_blank');
+  toast('Заявка скопирована! Вставь её в чат MAX.');
+});
 
 async function openOrderLink(e){
 e.preventDefault();
