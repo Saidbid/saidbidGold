@@ -690,7 +690,7 @@ function watchAdminOrders(){
 onAuthStateChanged(auth,user=>{
  currentUser=user;
  $('authBox').hidden=!!user;$('userBox').hidden=!user;
- const isAdmin=!!user&&user.emailVerified&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();$('adminBox').hidden=!isAdmin;
+ const isAdmin=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();$('adminBox').hidden=!isAdmin;
  if(user){$('userEmail').textContent=user.email||'Покупатель';$('userRole').textContent=isAdmin?'Главный администратор':'Покупатель SaidBid GOLD';watchUserData(user);if(isAdmin)watchAdminOrders();else if(stopAllOrders){stopAllOrders();stopAllOrders=null;}}
  else{if(stopMyOrders){stopMyOrders();stopMyOrders=null;}if(stopAllOrders){stopAllOrders();stopAllOrders=null;}if(stopWallet){stopWallet();stopWallet=null;}}
 });
