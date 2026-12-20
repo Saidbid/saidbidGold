@@ -395,6 +395,7 @@ let stopAllWithdrawals=null;
 
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toLocaleString('ru-RU');
+  const emailKey=user=>String(user?.email||'').trim().toLowerCase();
 
 const P={
 pass:{name:'Gold Pass',price:1000},
@@ -807,7 +808,7 @@ console.error(err);
 
 if(stopWallet)stopWallet();
 
-stopWallet=onSnapshot(doc(db,'wallets',user.uid),snap=>{
+stopWallet=onSnapshot(doc(db,'wallets',emailKey(user)),snap=>{
 const balance=snap.exists()?Number(snap.data().balance)||0:0;
 $('bonusBalance').textContent=fmt(balance);
 },err=>console.error(err));
@@ -853,7 +854,7 @@ if(!playerId)return toast('Введи игровой ID');
 if(!Number.isSafeInteger(amount)||amount<1)return toast('Укажи правильное количество голды');
 
 try{
-const walletSnap=await getDoc(doc(db,'wallets',currentUser.uid));
+const walletSnap=await getDoc(doc(db,'wallets',emailKey(currentUser)));
 const balance=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
 
 if(amount>balance)return toast('Недостаточно бонусной голды. Баланс: '+fmt(balance));
