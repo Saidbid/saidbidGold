@@ -346,7 +346,7 @@ nav a::before{font-size:15px}
 <div class="card" style="margin-top:20px">
 <h3>⚙️ Управление балансом</h3>
 <div class="fields">
-<input id="walletUserId" placeholder="UID пользователя Firebase">
+<input id="walletUserId" type="email" placeholder="Email покупателя">
 <input id="walletChangeAmount" type="number" min="1" step="1" placeholder="Количество голды">
 <input id="walletChangeReason" placeholder="Причина операции">
 </div>
@@ -365,6 +365,10 @@ nav a::before{font-size:15px}
 <div id="toast" role="status"></div>
 
 <script type="module">
+  import {getFunctions,httpsCallable} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js";
+
+const functions=getFunctions(firebaseApp,"europe-west1");
+const changeWalletByEmail=httpsCallable(functions,"changeWalletByEmail");
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,serverTimestamp,getDoc,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
@@ -1025,67 +1029,37 @@ toast('Ошибка: '+e.message);
 }
 
 
-async function changeWalletBalance(direction) {
-  if (
-    !currentUser ||
-    currentUser.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
-  ) {
-    toast('Нет доступа администратора');
-    return;
+async function changeWalletBalance(direction){
+  if(!currentUser || currentUser.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+    return toast('Нет доступа администратора');
   }
 
-  const uid = $('walletUserId').value.trim();
-  const amount = Number($('walletChangeAmount').value);
-  const reason = $('walletChangeReason').value.trim();
+  const email=$('walletUserId').value.trim().toLowerCase();
+  const amount=Number($('walletChangeAmount').value);
+  const reason=$('walletChangeReason').value.trim();
 
-  if (!uid) return toast('Введи UID пользователя');
-  if (!Number.isSafeInteger(amount) || amount < 1)
-    return toast('Введи правильное количество голды');
-  if (!reason) return toast('Укажи причину операции');
+  if(!email || !email.includes('@')) return toast('Введи правильную почту');
+  if(!Number.isSafeInteger(amount) || amount<1) return toast('Введи количество голды');
+  if(!reason) return toast('Укажи причину операции');
 
-  try {
-    await runTransaction(db, async tx => {
-      const walletRef = doc(db, 'wallets', uid);
-      const walletSnap = await tx.get(walletRef);
+  try{
+    toast('Обрабатываем операцию...');
 
-      const balance = walletSnap.exists()
-        ? Number(walletSnap.data().balance) || 0
-        : 0;
-
-      const change = amount * direction;
-      const newBalance = balance + change;
-
-      if (newBalance < 0) {
-        throw new Error('Недостаточно голды для списания');
-      }
-
-      const historyRef = doc(collection(db, 'walletHistory'));
-
-      tx.set(walletRef, {
-        uid: uid,
-        balance: newBalance,
-        updatedAt: serverTimestamp()
-      }, { merge: true });
-
-      tx.set(historyRef, {
-        uid: uid,
-        amount: change,
-        reason: reason,
-        admin: currentUser.email,
-        createdAt: serverTimestamp()
-      });
+    const result=await changeWalletByEmail({
+      email,
+      amount,
+      direction,
+      reason
     });
 
-    $('walletChangeAmount').value = '';
-    $('walletChangeReason').value = '';
+    $('walletChangeAmount').value='';
+    $('walletChangeReason').value='';
 
-    toast(direction > 0
-      ? 'Голда успешно начислена!'
-      : 'Голда успешно списана!');
+    toast('Готово! Баланс пользователя: '+fmt(result.data.balance));
 
-  } catch (e) {
-    console.error('Ошибка изменения баланса:', e);
-    toast('Ошибка Firebase: ' + (e.code || e.message));
+  }catch(e){
+    console.error(e);
+    toast('Ошибка: '+(e.message||e.code));
   }
 }
 
