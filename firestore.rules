@@ -10,7 +10,7 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn()
         && request.auth.token.email == 'bidzievsaidmah777@gmail.com'
-        && request.auth.token.email_verified == true;
+       
     }
 
     match /orders/{orderId} {
