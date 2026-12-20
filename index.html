@@ -1024,52 +1024,69 @@ toast('Ошибка: '+e.message);
 }
 }
 
-async function changeWalletBalance(direction){
-if(currentUser?.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())return toast('Нет доступа');
 
-const uid=$('walletUserId').value.trim();
-const amount=Number($('walletChangeAmount').value);
-const reason=$('walletChangeReason').value.trim();
+async function changeWalletBalance(direction) {
+  if (
+    !currentUser ||
+    currentUser.email?.toLowerCase() !== ADMIN_EMAIL.toLowerCase()
+  ) {
+    toast('Нет доступа администратора');
+    return;
+  }
 
-if(!uid)return toast('Введи UID пользователя');
-if(!Number.isSafeInteger(amount)||amount<1)return toast('Введи правильное количество');
-if(!reason)return toast('Укажи причину операции');
+  const uid = $('walletUserId').value.trim();
+  const amount = Number($('walletChangeAmount').value);
+  const reason = $('walletChangeReason').value.trim();
 
-try{
-await runTransaction(db,async tx=>{
-const walletRef=doc(db,'wallets',uid);
-const walletSnap=await tx.get(walletRef);
+  if (!uid) return toast('Введи UID пользователя');
+  if (!Number.isSafeInteger(amount) || amount < 1)
+    return toast('Введи правильное количество голды');
+  if (!reason) return toast('Укажи причину операции');
 
-const balance=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
-const change=amount*direction;
-const newBalance=balance+change;
+  try {
+    await runTransaction(db, async tx => {
+      const walletRef = doc(db, 'wallets', uid);
+      const walletSnap = await tx.get(walletRef);
 
-if(newBalance<0)throw new Error('Баланс не может быть отрицательным');
+      const balance = walletSnap.exists()
+        ? Number(walletSnap.data().balance) || 0
+        : 0;
 
-tx.set(walletRef,{
-uid,
-balance:newBalance,
-updatedAt:serverTimestamp()
-},{merge:true});
+      const change = amount * direction;
+      const newBalance = balance + change;
 
-const historyRef=doc(collection(db,'walletHistory'));
+      if (newBalance < 0) {
+        throw new Error('Недостаточно голды для списания');
+      }
 
-tx.set(historyRef,{
-uid,
-amount:change,
-reason,
-admin:currentUser.email,
-createdAt:serverTimestamp()
-});
-});
+      const historyRef = doc(collection(db, 'walletHistory'));
 
-$('walletChangeAmount').value='';
-$('walletChangeReason').value='';
-toast(direction>0?'Голда начислена':'Голда списана');
-}catch(e){
-console.error(e);
-toast('Ошибка: '+e.message);
-}
+      tx.set(walletRef, {
+        uid: uid,
+        balance: newBalance,
+        updatedAt: serverTimestamp()
+      }, { merge: true });
+
+      tx.set(historyRef, {
+        uid: uid,
+        amount: change,
+        reason: reason,
+        admin: currentUser.email,
+        createdAt: serverTimestamp()
+      });
+    });
+
+    $('walletChangeAmount').value = '';
+    $('walletChangeReason').value = '';
+
+    toast(direction > 0
+      ? 'Голда успешно начислена!'
+      : 'Голда успешно списана!');
+
+  } catch (e) {
+    console.error('Ошибка изменения баланса:', e);
+    toast('Ошибка Firebase: ' + (e.code || e.message));
+  }
 }
 
 $('withdrawBtn').addEventListener('click',requestWithdrawal);
