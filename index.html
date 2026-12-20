@@ -373,13 +373,43 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="card" id="userBox" hidden>
 <div class="profile"><span class="avatar">SB</span><span><strong id="userEmail">Аккаунт</strong><small id="userRole">Покупатель SaidBid GOLD</small></span></div>
 <div class="bonus-card"><h3>🎁 Бонусный кошелёк</h3><div class="bonus-value"><span id="bonusBalance">0</span> голды</div><p class="muted" id="bonusProgress">Подтверждённые покупки учитываются в прогрессе бонусов.</p></div>
+  <div class="card" style="margin-top:16px">
+  <h3>💸 Вывод бонусной голды</h3>
+  <p class="muted" style="margin:8px 0">Укажи свой игровой ID и количество голды.</p>
+  <div class="fields">
+    <input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30">
+    <input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды">
+  </div>
+  <button class="btn" id="withdrawBtn">Запросить вывод</button>
+  <h3 style="margin:22px 0 10px">Мои заявки</h3>
+  <div id="myWithdrawals" class="muted">Загрузка...</div>
+  <h3 style="margin:22px 0 10px">История кошелька</h3>
+  <div id="myWalletHistory" class="muted">Загрузка...</div>
+</div>
 <div class="row"><button class="btn ghost" id="logoutBtn">Выйти</button></div>
 <h3 style="margin:26px 0 12px">Мои заказы</h3><div id="myOrders" class="muted">Загрузка заказов…</div>
 </div>
-<div class="card" id="adminBox" style="margin-top:18px">
+<div class="card" id="adminBox" style="margin-top:18px" hidden>
 <h3>🛡 Админ-панель SaidBid GOLD</h3><p class="muted" style="margin:8px 0 16px">Заказы покупателей. Подтверждай оплату и меняй статус после проверки.</p>
 <div class="grid" style="margin-bottom:18px"><div class="bonus-card"><small>Всего заказов</small><div class="bonus-value" id="statOrders">0</div></div><div class="bonus-card"><small>Выполнено</small><div class="bonus-value" id="statDone">0</div></div><div class="bonus-card"><small>Оборот выполненных</small><div class="bonus-value" id="statRevenue">0 ₽</div></div></div>
 <div id="allOrders" class="muted">Загрузка заказов…</div>
+  <div class="card" style="margin-top:20px">
+  <h3>💸 Заявки на вывод</h3>
+  <div id="allWithdrawals">Загрузка...</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+  <h3>⚙️ Управление балансом</h3>
+  <div class="fields">
+    <input id="walletUserId" placeholder="UID пользователя Firebase">
+    <input id="walletChangeAmount" type="number" min="1" step="1" placeholder="Количество голды">
+    <input id="walletChangeReason" placeholder="Причина операции">
+  </div>
+  <div class="row">
+    <button class="btn" id="walletAddBtn">+ Начислить</button>
+    <button class="btn ghost" id="walletRemoveBtn">− Списать</button>
+  </div>
+</div>
 </div>
 </section>
 
@@ -414,6 +444,9 @@ let currentUser = null;
 let stopMyOrders = null;
 let stopAllOrders = null;
 let stopWallet = null;
+let stopMyWithdrawals = null;
+let stopMyHistory = null;
+let stopAllWithdrawals = null;
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ru-RU');
 const P={
@@ -686,25 +719,341 @@ function watchAdminOrders(){
  const q=query(collection(db,'orders'),orderBy('createdAt','desc'));
  stopAllOrders=onSnapshot(q,snap=>{const docs=snap.docs;let done=0,revenue=0;for(const d of docs){const o=d.data();if(o.status==='done'){done++;revenue+=Number(o.total)||0;}}$('statOrders').textContent=docs.length;$('statDone').textContent=done;$('statRevenue').textContent=fmt(revenue)+' ₽';$('allOrders').innerHTML=docs.map(d=>renderOrderCard(d.id,d.data(),true)).join('')||'<p class="muted">Заказов пока нет.</p>';},err=>{$('allOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';console.error(err);});
 }
+// ===== ВЫВОД БОНУСНОЙ ГОЛДЫ =====
 
-onAuthStateChanged(auth,user=>{
- currentUser=user;
- $('authBox').hidden=!!user;$('userBox').hidden=!user;
- const isAdmin=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();$('adminBox').hidden=!isAdmin;
- if(user){$('userEmail').textContent=user.email||'Покупатель';$('userRole').textContent=isAdmin?'Главный администратор':'Покупатель SaidBid GOLD';watchUserData(user);if(isAdmin)watchAdminOrders();else if(stopAllOrders){stopAllOrders();stopAllOrders=null;}}
- else{if(stopMyOrders){stopMyOrders();stopMyOrders=null;}if(stopAllOrders){stopAllOrders();stopAllOrders=null;}if(stopWallet){stopWallet();stopWallet=null;}}
+async function requestWithdrawal(){
+  if(!currentUser) return toast('Войди в аккаунт');
+
+  const playerId=$('withdrawPlayerId').value.trim();
+  const amount=Number($('withdrawAmount').value);
+
+  if(!playerId) return toast('Введи игровой ID');
+  if(!Number.isSafeInteger(amount)||amount<1)
+    return toast('Укажи правильное количество голды');
+
+    try{
+    const walletSnap=await getDoc(doc(db,'wallets',currentUser.uid));
+    const balance=walletSnap.exists()
+      ?Number(walletSnap.data().balance)||0
+      :0;
+
+    if(amount>balance){
+      return toast('Недостаточно бонусной голды. Баланс: '+fmt(balance));
+    }
+
+    await addDoc(collection(db,'withdrawals'),{
+      uid:currentUser.uid,
+      email:currentUser.email||'',
+      playerId,
+      amount,
+      status:'pending',
+      createdAt:serverTimestamp()
+    });
+
+    $('withdrawAmount').value='';
+    $('withdrawPlayerId').value='';
+    toast('Заявка отправлена!');
+  }catch(e){
+    console.error(e);
+    toast('Ошибка отправки заявки: '+e.message);
+  }
+}
+
+function withdrawalLabel(s){
+  return {
+    pending:'На проверке',
+    done:'Выполнена',
+    rejected:'Отклонена'
+  }[s]||s;
+}
+
+function renderWithdrawal(id,w,admin=false){
+  const actions=admin&&w.status==='pending'
+    ? `<div class="admin-actions">
+        <button class="btn" data-withdraw-done="${id}">Выполнить</button>
+        <button class="btn ghost" data-withdraw-reject="${id}">Отклонить</button>
+       </div>`
+    :'';
+
+  return `<div class="order-card">
+    <div class="order-head">
+      <b>Заявка #${id.slice(0,8)}</b>
+      <span class="status ${w.status==='done'?'done':w.status==='rejected'?'cancel':''}">
+        ${withdrawalLabel(w.status)}
+      </span>
+    </div>
+    <div class="muted">${dateText(w.createdAt)}</div>
+    <div style="margin-top:8px">
+      Покупатель: ${escapeHtml(w.email||'—')}<br>
+      UID: ${escapeHtml(w.uid)}<br>
+      Игровой ID: ${escapeHtml(w.playerId)}<br>
+      Количество: <b>${fmt(Number(w.amount)||0)} голды</b>
+    </div>
+    ${actions}
+  </div>`;
+}
+
+function watchMyWithdrawals(user){
+  if(stopMyWithdrawals)stopMyWithdrawals();
+
+  const q=query(
+    collection(db,'withdrawals'),
+    where('uid','==',user.uid)
+  );
+
+  stopMyWithdrawals=onSnapshot(q,snap=>{
+    const docs=[...snap.docs].sort(
+      (a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)
+    );
+
+    $('myWithdrawals').innerHTML=
+      docs.map(d=>renderWithdrawal(d.id,d.data())).join('')
+      ||'<p class="muted">Заявок пока нет.</p>';
+  },e=>{
+    console.error(e);
+    $('myWithdrawals').textContent='Не удалось загрузить заявки.';
+  });
+}
+
+function watchMyWalletHistory(user){
+  if(stopMyHistory)stopMyHistory();
+
+  const q=query(
+    collection(db,'walletHistory'),
+    where('uid','==',user.uid)
+  );
+
+  stopMyHistory=onSnapshot(q,snap=>{
+    const docs=[...snap.docs].sort(
+      (a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)
+    );
+
+    $('myWalletHistory').innerHTML=docs.map(d=>{
+      const x=d.data();
+      const positive=Number(x.amount)>0;
+
+      return `<div class="order-card">
+        <b style="color:${positive?'#6ee7a0':'#ff9388'}">
+          ${positive?'+':''}${fmt(Number(x.amount)||0)} голды
+        </b>
+        <div class="muted">${escapeHtml(x.reason||'Операция')}</div>
+        <small class="muted">${dateText(x.createdAt)}</small>
+      </div>`;
+    }).join('')||'<p class="muted">Операций пока нет.</p>';
+  },e=>{
+    console.error(e);
+    $('myWalletHistory').textContent='Не удалось загрузить историю.';
+  });
+}
+
+function watchAdminWithdrawals(){
+  if(stopAllWithdrawals)stopAllWithdrawals();
+
+  const q=query(collection(db,'withdrawals'));
+
+  stopAllWithdrawals=onSnapshot(q,snap=>{
+    const docs=[...snap.docs].sort(
+      (a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)
+    );
+
+    $('allWithdrawals').innerHTML=docs.map(d=>
+      renderWithdrawal(d.id,d.data(),true)
+    ).join('')||'<p class="muted">Заявок пока нет.</p>';
+  },e=>{
+    console.error(e);
+    $('allWithdrawals').textContent='Ошибка загрузки заявок.';
+  });
+}
+
+// Администратор выполняет вывод.
+// Баланс уменьшается только один раз.
+async function completeWithdrawal(id){
+  if(currentUser?.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())
+    return toast('Нет доступа');
+
+  try{
+    await runTransaction(db,async tx=>{
+      const wr=doc(db,'withdrawals',id);
+      const ws=await tx.get(wr);
+
+      if(!ws.exists())throw new Error('Заявка не найдена');
+
+      const w=ws.data();
+      if(w.status!=='pending')throw new Error('Заявка уже обработана');
+
+      const walletRef=doc(db,'wallets',w.uid);
+      const walletSnap=await tx.get(walletRef);
+      const balance=walletSnap.exists()
+        ?Number(walletSnap.data().balance)||0
+        :0;
+
+      if(balance<w.amount)throw new Error('Недостаточно голды на балансе');
+
+      const newBalance=balance-w.amount;
+
+      tx.update(walletRef,{
+        balance:newBalance,
+        updatedAt:serverTimestamp()
+      });
+
+      tx.update(wr,{
+        status:'done',
+        completedAt:serverTimestamp(),
+        updatedAt:serverTimestamp()
+      });
+
+      const historyRef=doc(collection(db,'walletHistory'));
+
+      tx.set(historyRef,{
+        uid:w.uid,
+        amount:-w.amount,
+        reason:'Вывод бонусной голды',
+        withdrawalId:id,
+        admin:currentUser.email,
+        createdAt:serverTimestamp()
+      });
+    });
+
+    toast('Вывод выполнен, баланс списан');
+  }catch(e){
+    console.error(e);
+    toast('Ошибка: '+e.message);
+  }
+}
+
+async function rejectWithdrawal(id){
+  if(currentUser?.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())
+    return toast('Нет доступа');
+
+  try{
+    const ref=doc(db,'withdrawals',id);
+
+    await runTransaction(db,async tx=>{
+      const snap=await tx.get(ref);
+      if(!snap.exists())throw new Error('Заявка не найдена');
+      if(snap.data().status!=='pending')
+        throw new Error('Заявка уже обработана');
+
+      tx.update(ref,{
+        status:'rejected',
+        updatedAt:serverTimestamp()
+      });
+    });
+
+    toast('Заявка отклонена');
+  }catch(e){
+    toast('Ошибка: '+e.message);
+  }
+}
+
+// Ручное начисление и списание администратором
+async function changeWalletBalance(direction){
+  if(currentUser?.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())
+    return toast('Нет доступа');
+
+  const uid=$('walletUserId').value.trim();
+  const amount=Number($('walletChangeAmount').value);
+  const reason=$('walletChangeReason').value.trim();
+
+  if(!uid)return toast('Введи UID пользователя');
+  if(!Number.isSafeInteger(amount)||amount<1)
+    return toast('Введи правильное количество');
+  if(!reason)return toast('Укажи причину операции');
+
+  try{
+    await runTransaction(db,async tx=>{
+      const walletRef=doc(db,'wallets',uid);
+      const walletSnap=await tx.get(walletRef);
+
+      const balance=walletSnap.exists()
+        ?Number(walletSnap.data().balance)||0
+        :0;
+
+      const change=amount*direction;
+      const newBalance=balance+change;
+
+      if(newBalance<0)throw new Error('Баланс не может быть отрицательным');
+
+      tx.set(walletRef,{
+        uid,
+        balance:newBalance,
+        updatedAt:serverTimestamp()
+      },{merge:true});
+
+      const historyRef=doc(collection(db,'walletHistory'));
+
+      tx.set(historyRef,{
+        uid,
+        amount:change,
+        reason,
+        admin:currentUser.email,
+        createdAt:serverTimestamp()
+      });
+    });
+
+    $('walletChangeAmount').value='';
+    $('walletChangeReason').value='';
+    toast(direction>0?'Голда начислена':'Голда списана');
+  }catch(e){
+    console.error(e);
+    toast('Ошибка: '+e.message);
+  }
+}
+
+$('withdrawBtn').onclick=requestWithdrawal;
+$('walletAddBtn').onclick=()=>changeWalletBalance(1);
+$('walletRemoveBtn').onclick=()=>changeWalletBalance(-1);
+
+document.addEventListener('click',e=>{
+  const done=e.target.closest('[data-withdraw-done]');
+  const reject=e.target.closest('[data-withdraw-reject]');
+
+  if(done)completeWithdrawal(done.dataset.withdrawDone);
+  if(reject)rejectWithdrawal(reject.dataset.withdrawReject);
 });
-$('registerBtn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){$('authMessage').textContent='Укажи email и пароль минимум из 6 символов.';return;}try{const cred=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(cred.user);$('authMessage').textContent='Аккаунт создан. Подтверди email по письму, чтобы включить админ-доступ.';}catch(e){$('authMessage').textContent=authError(e);}};
-$('loginBtn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){$('authMessage').textContent='Введи email и пароль.';return;}try{await signInWithEmailAndPassword(auth,email,password);$('authMessage').textContent='Вход выполнен.';}catch(e){$('authMessage').textContent=authError(e);}};
-$('logoutBtn').onclick=()=>signOut(auth).then(()=>toast('Ты вышел из аккаунта')).catch(e=>toast(authError(e)));
-function authError(e){const c=e.code||'';const m={'auth/email-already-in-use':'Этот email уже зарегистрирован.','auth/invalid-email':'Неверный формат email.','auth/weak-password':'Пароль слишком простой.','auth/invalid-credential':'Неверный email или пароль.','auth/network-request-failed':'Проблема с интернетом.'};return m[c]||e.message||'Ошибка авторизации';}
+onAuthStateChanged(auth,user=>{
+  currentUser=user;
 
-function route(){
-let h=location.hash.slice(1);
-if(!$('p-'+h))h='home';
+  $('authBox').hidden=!!user;
+  $('userBox').hidden=!user;
 
-document.querySelectorAll('.page').forEach(p=>{
-p.classList.toggle('on',p.id==='p-'+h);
+  const isAdmin=!!user &&
+    user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+
+  $('adminBox').hidden=!isAdmin;
+
+  if(user){
+    $('userEmail').textContent=user.email||'Покупатель';
+    $('userRole').textContent=isAdmin
+      ?'Главный администратор'
+      :'Покупатель SaidBid GOLD';
+
+    watchUserData(user);
+    watchMyWithdrawals(user);
+    watchMyWalletHistory(user);
+
+    if(isAdmin){
+      watchAdminOrders();
+      watchAdminWithdrawals();
+    }else{
+      if(stopAllOrders){
+        stopAllOrders();
+        stopAllOrders=null;
+      }
+      if(stopAllWithdrawals){
+        stopAllWithdrawals();
+        stopAllWithdrawals=null;
+      }
+    }
+
+  }else{
+    if(stopMyOrders){stopMyOrders();stopMyOrders=null;}
+    if(stopWallet){stopWallet();stopWallet=null;}
+    if(stopAllOrders){stopAllOrders();stopAllOrders=null;}
+    if(stopMyWithdrawals){stopMyWithdrawals();stopMyWithdrawals=null;}
+    if(stopMyHistory){stopMyHistory();stopMyHistory=null;}
+    if(stopAllWithdrawals){stopAllWithdrawals();stopAllWithdrawals=null;}
+  }
 });
 
 document.querySelectorAll('nav a').forEach(a=>{
