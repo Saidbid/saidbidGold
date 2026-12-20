@@ -6,6 +6,14 @@
 <title>SaidBid Gold — голда и Gold Pass Standoff 2</title>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
+  <!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>SaidBid Gold — голда и Gold Pass Standoff 2</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
 :root{--bg:#0a0a0f;--card:#14141d;--line:#2a2a38;--text:#f4f1e8;--muted:#9d9aa8;--gold:#ffc53d;--gold2:#ff8a1f}
 *{box-sizing:border-box;margin:0;padding:0}
 body{background:radial-gradient(900px 500px at 80% -10%,#3a2606 0,transparent 70%),radial-gradient(700px 500px at -10% 40%,#1b1240 0,transparent 70%),var(--bg);color:var(--text);font:400 16px/1.6 Manrope,system-ui,sans-serif;min-height:100vh;overflow-x:hidden}
@@ -78,6 +86,12 @@ input[type=range]{padding:0;border:0;background:none;accent-color:var(--gold);ma
 .ticket b{display:block;background:var(--gold);color:#17100a;padding:10px 16px;font:800 13px Unbounded,sans-serif}
 .ticket #order{border:0;margin:0;background:none;font:600 14px/1.8 ui-monospace,monospace;padding:16px}
 input.bad{border-color:#ff6b5c;box-shadow:0 0 0 3px #ff6b5c33}
+.order-card{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;background:#0d0d15}
+.order-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.status{display:inline-block;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800;background:#ffc53d22;color:var(--gold)}
+.status.done{background:#22c55e22;color:#6ee7a0}.status.cancel{background:#ff6b5c22;color:#ff9388}.status.process{background:#60a5fa22;color:#93c5fd}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.admin-actions select{background:#0c0c12;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:9px}
+#p-account .fields{margin-top:14px}
 .cartbar{position:fixed;right:16px;bottom:16px;z-index:6}
 .cartbar[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,150px);background:var(--gold);color:#111;font-weight:800;padding:12px 20px;border-radius:14px;transition:transform .3s;z-index:9;visibility:hidden;max-width:90vw;text-align:center}
@@ -90,7 +104,7 @@ header{background:#0a0a0ff5;backdrop-filter:none;padding-top:env(safe-area-inset
 .top{justify-content:space-between}
 .brand-name{font-size:14px}
 .avatar{width:40px;height:40px}
-nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;padding:6px;border-radius:22px;background:#15141ff7;border:1px solid #ffc53d55;box-shadow:0 10px 40px #000c,0 0 30px #ff9d2a33}
+nav{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(7,1fr);gap:2px;padding:6px;border-radius:22px;background:#15141ff7;border:1px solid #ffc53d55;box-shadow:0 10px 40px #000c,0 0 30px #ff9d2a33}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;padding:7px 0;font-size:10px;border-radius:16px}
 nav a::before{font-size:19px;line-height:1.3}
 nav a[href="#home"]::before{content:"🏠"}
@@ -99,6 +113,7 @@ nav a[href="#pass"]::before{content:"🎫"}
 nav a[href="#how"]::before{content:"❓"}
 nav a[href="#contacts"]::before{content:"💬"}
 nav a[href="#cart"]::before{content:"🛒"}
+nav a[href="#account"]::before{content:"👤"}
 nav a.on{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17100a}
 nav .badge{position:absolute;top:2px;right:4px;background:#ff4d6d;color:#fff;margin:0}
 main{padding-bottom:90px}
@@ -114,12 +129,22 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 .cartbar{left:14px;right:14px;bottom:calc(92px + env(safe-area-inset-bottom));text-align:center}
 #toast{bottom:calc(160px + env(safe-area-inset-bottom));width:max-content}
 }
+/* NEW YEAR EDITION */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opacity:.55;background-image:radial-gradient(2px 2px at 20px 30px,#fff 98%,transparent),radial-gradient(2px 2px at 80px 120px,#dff5ff 98%,transparent),radial-gradient(1.5px 1.5px at 150px 70px,#fff 98%,transparent),radial-gradient(2px 2px at 220px 180px,#fff 98%,transparent);background-size:260px 220px;animation:snowfall 12s linear infinite}
+@keyframes snowfall{to{background-position:0 220px,0 220px,0 220px,0 220px}}
+.newyear-strip{margin:0 0 24px;padding:11px 16px;text-align:center;border:1px solid #65d6a455;border-radius:14px;background:linear-gradient(100deg,#123b2b,#18251f,#4a171e);color:#eaffef;font-weight:800;letter-spacing:.5px;box-shadow:0 0 24px #20c87818}
+.newyear-strip span{color:#ffd66b}
+.newyear-lights{height:13px;margin:0 auto 8px;max-width:1080px;border-top:3px solid #386b48;background:radial-gradient(circle at 5% 0,#ff5b5b 0 4px,transparent 5px),radial-gradient(circle at 20% 0,#ffe16a 0 4px,transparent 5px),radial-gradient(circle at 35% 0,#7de3ff 0 4px,transparent 5px),radial-gradient(circle at 50% 0,#ff6d9d 0 4px,transparent 5px),radial-gradient(circle at 65% 0,#ffe16a 0 4px,transparent 5px),radial-gradient(circle at 80% 0,#7de3ff 0 4px,transparent 5px),radial-gradient(circle at 95% 0,#ff5b5b 0 4px,transparent 5px);filter:drop-shadow(0 0 5px #ffe16a88)}
+.pass-card-new{position:relative;overflow:hidden}
+.pass-card-new::after{content:"❄";position:absolute;right:18px;top:10px;color:#d9f3ff66;font-size:28px}
+.pass-card-new .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#176b49,#123b2b)}
+.pass-card-new.featured .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#8b5cff,#c43b67)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<header>
+  <header>
+<div class="newyear-lights" aria-hidden="true"></div>
 <div class="wrap top">
 <a class="brand" href="#home" aria-label="SaidBid Gold — главная">
 <span class="avatar">SB</span>
@@ -132,13 +157,14 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <a href="#how">Инфо</a>
 <a href="#contacts">Контакты</a>
 <a href="#cart">Корзина<span class="badge" id="count">0</span></a>
+<a href="#account">Аккаунт</a>
 </nav>
 </div>
 </header>
 
 <main class="wrap">
-
 <section class="page on" id="p-home">
+<div class="newyear-strip">🎄 <span>SAIDBID GOLD</span> · NEW YEAR EDITION · ❄️ ПРАЗДНИЧНЫЕ ЦЕНЫ</div>
 <div class="profile">
 <span class="avatar">SB</span>
 <span><strong>SaidBidGold</strong><small>Магазин голды и Gold Pass для Standoff 2</small></span>
@@ -146,7 +172,7 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 
 <div class="hero">
 <div>
-<span class="kicker">🔥 ДЕШЕВЛЕ, ЧЕМ В ИГРЕ</span>
+<span class="kicker">🎄 NEW YEAR EDITION · 🔥 ВЫГОДНЫЕ ЦЕНЫ</span>
 <h1>Голда для <span class="shine">Standoff 2</span></h1>
 <p class="muted">100 голды = 100 ₽. Заявки принимаем от 100 голды. Gold Pass тоже здесь.</p>
 <div class="row">
@@ -165,19 +191,17 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 </div>
 </div>
 
-<div class="ticker"><div>★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS 1000 ₽ ★ PASS + 10 УРОВНЕЙ 1500 ₽ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS 1000 ₽ ★ PASS + 10 УРОВНЕЙ 1500 ₽ ★</div></div>
+<div class="ticker"><div>❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★ ❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★</div></div>
 
 <div class="grid" style="margin-top:40px">
 <div class="card"><h3>🔥 Дешевле, чем в игре</h3><p class="muted">1 ₽ за 1 голду, сумма считается сразу.</p></div>
 <div class="card"><h3>Удобный заказ</h3><p class="muted">Telegram, WhatsApp или MAX — как тебе проще.</p></div>
 <div class="card"><h3>Напрямую</h3><p class="muted">Заявку принимает владелец — SaidBid.</p></div>
-
 <div class="bonus-card">
 <h3>🎁 Бонусная программа</h3>
-<div class="bonus-value">5% бонусами</div>
-<p class="muted">За покупку начисляется 5% от суммы заказа бонусами. 1 бонус = 1 ₽. Бонусы начисляются после подтверждения оплаты владельцем и могут использоваться для следующих заказов.</p>
+<div class="bonus-value">+10 голды</div>
+<p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды. Бонус появляется только после того, как администратор подтвердит выполнение заказа.</p>
 </div>
-
 <div class="card">
 <h3>Комиссия рынка — 20%</h3>
 <p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p>
@@ -200,23 +224,14 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 
 <section class="page" id="p-pass">
 <h2>Battle Pass — <span class="shine">Gold Pass</span></h2>
+<p class="muted" style="margin:-10px 0 22px">🎁 Выбери сам Gold Pass или пакет дополнительных уровней.</p>
 <div class="grid">
-<div class="card pass">
-<div class="art">PASS</div>
-<span class="tag">БАЗОВЫЙ</span>
-<h3>Gold Pass</h3>
-<ul class="inc"><li>Обычный Gold Pass</li></ul>
-<div class="price">1 000 ₽</div>
-<button class="btn" data-add="pass">В корзину</button>
-</div>
-<div class="card pass top2">
-<div class="art">PASS +10</div>
-<span class="tag">+10 УРОВНЕЙ</span>
-<h3>Gold Pass + 10 уровней</h3>
-<ul class="inc"><li>Gold Pass</li><li>10 уровней сразу</li></ul>
-<div class="price">1 500 ₽</div>
-<button class="btn" data-add="pass10">В корзину</button>
-</div>
+<div class="card pass pass-card-new"><div class="art">PASS</div><span class="tag">ОБЫЧНЫЙ</span><h3>Gold Pass</h3><ul class="inc"><li>Сам Gold Pass</li></ul><div class="price">1 000 ₽</div><button class="btn" data-add="pass">В корзину</button></div>
+<div class="card pass pass-card-new featured"><div class="art">PASS +10</div><span class="tag">GOLD PASS +10</span><h3>Gold Pass + 10 уровней</h3><ul class="inc"><li>Сам Gold Pass</li><li>10 дополнительных уровней</li></ul><div class="price">1 500 ₽</div><button class="btn" data-add="pass10">В корзину</button></div>
+<div class="card pass pass-card-new"><div class="art">+1 LVL</div><span class="tag">ДОПОЛНИТЕЛЬНЫЕ УРОВНИ</span><h3>1 уровень</h3><ul class="inc"><li>Только 1 дополнительный уровень</li><li>Gold Pass приобретается отдельно</li></ul><div class="price">120 ₽</div><button class="btn" data-add="lvl1">В корзину</button></div>
+<div class="card pass pass-card-new"><div class="art">+10 LVL</div><span class="tag">ДОПОЛНИТЕЛЬНЫЕ УРОВНИ</span><h3>10 уровней</h3><ul class="inc"><li>Только 10 дополнительных уровней</li><li>Gold Pass приобретается отдельно</li></ul><div class="price">900 ₽</div><button class="btn" data-add="lvl10">В корзину</button></div>
+<div class="card pass pass-card-new"><div class="art">+20 LVL</div><span class="tag">ДОПОЛНИТЕЛЬНЫЕ УРОВНИ</span><h3>20 уровней</h3><ul class="inc"><li>Только 20 дополнительных уровней</li><li>Gold Pass приобретается отдельно</li></ul><div class="price">1 650 ₽</div><button class="btn" data-add="lvl20">В корзину</button></div>
+<div class="card pass pass-card-new"><div class="art">+45 LVL</div><span class="tag">ДОПОЛНИТЕЛЬНЫЕ УРОВНИ</span><h3>45 уровней</h3><ul class="inc"><li>Только 45 дополнительных уровней</li><li>Gold Pass приобретается отдельно</li></ul><div class="price">2 650 ₽</div><button class="btn" data-add="lvl45">В корзину</button></div>
 </div>
 </section>
 
@@ -254,14 +269,32 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <div class="row">
 <a class="btn" id="tg" target="_blank" rel="noopener">Заказать в Telegram</a>
 <a class="btn" id="wa" target="_blank" rel="noopener">Заказать в WhatsApp</a>
-<button class="btn ghost" id="max">Скопировать для MAX</button>
+<button class="btn ghost" id="max">Заказать в MAX</button>
 </div>
-<p class="muted" style="margin-top:12px">Для MAX: скопируй заявку, найди номер 8 989 783-66-88 и отправь её.</p>
-<div class="ticket"><b>ГОТОВЫЙ ТЕКСТ ЗАЯВКИ</b><div id="order"></div></div>
-<div class="row"><button class="btn ghost" id="copyOrder">Скопировать текст</button></div>
 </div>
 </section>
 
+<section class="page" id="p-account">
+<h2>Личный <span class="shine">кабинет</span></h2>
+<div class="card" id="authBox">
+<h3>Вход или регистрация</h3>
+<p class="muted" style="margin:8px 0 16px">Создай аккаунт, чтобы сохранять заказы и видеть их статусы.</p>
+<div class="fields"><input id="authEmail" type="email" autocomplete="email" placeholder="Твой Gmail или email"><input id="authPassword" type="password" autocomplete="current-password" placeholder="Пароль (от 6 символов)"></div>
+<div class="row"><button class="btn" id="loginBtn">Войти</button><button class="btn ghost" id="registerBtn">Создать аккаунт</button></div>
+<p class="muted" id="authMessage" style="margin-top:12px" aria-live="polite"></p>
+</div>
+<div class="card" id="userBox" hidden>
+<div class="profile"><span class="avatar">SB</span><span><strong id="userEmail">Аккаунт</strong><small id="userRole">Покупатель SaidBid GOLD</small></span></div>
+<div class="bonus-card"><h3>🎁 Бонусный кошелёк</h3><div class="bonus-value"><span id="bonusBalance">0</span> голды</div><p class="muted" id="bonusProgress">Подтверждённые покупки учитываются в прогрессе бонусов.</p></div>
+<div class="row"><button class="btn ghost" id="logoutBtn">Выйти</button></div>
+<h3 style="margin:26px 0 12px">Мои заказы</h3><div id="myOrders" class="muted">Загрузка заказов…</div>
+</div>
+<div class="card" id="adminBox" hidden style="margin-top:18px">
+<h3>🛡 Админ-панель SaidBid GOLD</h3><p class="muted" style="margin:8px 0 16px">Заказы покупателей. Подтверждай оплату и меняй статус после проверки.</p>
+<div class="grid" style="margin-bottom:18px"><div class="bonus-card"><small>Всего заказов</small><div class="bonus-value" id="statOrders">0</div></div><div class="bonus-card"><small>Выполнено</small><div class="bonus-value" id="statDone">0</div></div><div class="bonus-card"><small>Оборот выполненных</small><div class="bonus-value" id="statRevenue">0 ₽</div></div></div>
+<div id="allOrders" class="muted">Загрузка заказов…</div>
+</div>
+</section>
 </main>
 
 <footer>
@@ -271,15 +304,40 @@ footer{padding-bottom:calc(110px + env(safe-area-inset-bottom))}
 <a class="btn cartbar" id="bar" href="#cart" hidden></a>
 <div id="toast" role="status"></div>
 
-<script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, onAuthStateChanged, sendEmailVerification } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+import { getFirestore, collection, addDoc, query, where, orderBy, onSnapshot, doc, updateDoc, serverTimestamp, getDoc, setDoc, runTransaction } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBlA5lB-Nf_ec-gRuobGT1wjIa_DFshyzk",
+  authDomain: "saidbid-gold.firebaseapp.com",
+  projectId: "saidbid-gold",
+  storageBucket: "saidbid-gold.firebasestorage.app",
+  messagingSenderId: "373721924803",
+  appId: "1:373721924803:web:1f1b1942ec7d560a830e76",
+  measurementId: "G-47LNP7H1LQ"
+};
+const ADMIN_EMAIL = "bidzievsaidmah777@gmail.com";
+const firebaseApp = initializeApp(firebaseConfig);
+const auth = getAuth(firebaseApp);
+const db = getFirestore(firebaseApp);
+let currentUser = null;
+let stopMyOrders = null;
+let stopAllOrders = null;
+let stopWallet = null;
 const $=id=>document.getElementById(id);
 const fmt=n=>n.toLocaleString('ru-RU');
 const P={
 pass:{name:'Gold Pass',price:1000},
-pass10:{name:'Gold Pass + 10 уровней',price:1500}
+pass10:{name:'Gold Pass + 10 уровней',price:1500},
+lvl1:{name:'Дополнительный уровень ×1 (без Gold Pass)',price:120},
+lvl10:{name:'Дополнительные уровни ×10 (без Gold Pass)',price:900},
+lvl20:{name:'Дополнительные уровни ×20 (без Gold Pass)',price:1650},
+lvl45:{name:'Дополнительные уровни ×45 (без Gold Pass)',price:2650}
 };
-const KEY='saidbid-so2-cart';
-let cart={gold:0,pass:0,pass10:0};
+const KEY='saidbid-so2-cart-newyear-v2';
+let cart={gold:0,pass:0,pass10:0,lvl1:0,lvl10:0,lvl20:0,lvl45:0};
 
 try{
 const s=JSON.parse(localStorage.getItem(KEY))||{};
@@ -300,40 +358,58 @@ try{navigator.clipboard.writeText(t).then(()=>toast('Скопировано'),fa
 catch(e){fail()}
 }
 
-const total=()=>cart.gold+cart.pass*P.pass.price+cart.pass10*P.pass10.price;
+const total=()=>cart.gold+Object.keys(P).reduce((sum,k)=>sum+(cart[k]||0)*P[k].price,0);
 
 function orderText(){
 const l=[
-'🟡 ЗАЯВКА — SaidBid GOLD',
-'Игра: Standoff 2',
+'🔥 НОВЫЙ ЗАКАЗ — SAIDBID GOLD',
+'Здравствуйте! Хочу оформить заказ в SaidBid GOLD.',
+'🎮 Игра: Standoff 2',
 '',
 '🆔 ID: '+($('pid').value.trim()||'(впиши свой ID)')
 ];
 
 if($('nick').value.trim())l.push('👤 Ник: '+$('nick').value.trim());
 
-l.push('','📦 Что входит в покупку:');
+l.push('','🛒 МОЙ ЗАКАЗ:');
 
 if(cart.gold)l.push('• Голда: '+fmt(cart.gold)+' — '+fmt(cart.gold)+' ₽');
-if(cart.pass)l.push('• Gold Pass × '+cart.pass+' — '+fmt(cart.pass*P.pass.price)+' ₽');
-if(cart.pass10)l.push('• Gold Pass + 10 уровней × '+cart.pass10+' — '+fmt(cart.pass10*P.pass10.price)+' ₽');
+for(const k in P){
+ if(cart[k])l.push('• '+P[k].name+' × '+cart[k]+' — '+fmt(cart[k]*P[k].price)+' ₽');
+}
 
 l.push(
+  '',
+'━━━━━━━━━━━━━━',
+'💰 ИТОГО К ОПЛАТЕ: '+fmt(total())+' ₽',
+'🎁 Бонусная программа: +10 бонусной голды за каждые 1 000 купленной голды после выполнения заказа.',
+'✅ Комиссию рынка 20% берёт на себя SaidBid GOLD.',
 '',
-'💰 Сумма: '+fmt(total())+' ₽',
-'🎁 Бонусы за заказ (5%): '+fmt(Math.floor(total()*0.05))+' бонусов',
-'ℹ️ Комиссию рынка 20% SaidBid Gold берёт на себя.',
-'',
-'Здравствуйте! Хочу оформить заказ.'
+'Пожалуйста, подтвердите заказ и отправьте инструкцию по оплате. Спасибо!'
 );
 
 return l.join('\n');
 }
 
+function orderItems(){
+ const items=[];
+ if(cart.gold)items.push({name:'Голда',quantity:cart.gold,price:cart.gold});
+ for(const k in P)if(cart[k])items.push({name:P[k].name,quantity:cart[k],price:P[k].price*cart[k]});
+ return items;
+}
+
+async function saveOrder(){
+ if(!currentUser){location.hash='#account';toast('Войди или зарегистрируйся, чтобы сохранить заказ');return null;}
+ const pid=$('pid').value.trim();
+ if(!pid){hasId();return null;}
+ const order={uid:currentUser.uid,email:currentUser.email||'',playerId:pid,nick:$('nick').value.trim(),items:orderItems(),total:total(),goldAmount:cart.gold||0,status:'pending',bonusAwarded:false,createdAt:serverTimestamp(),updatedAt:serverTimestamp()};
+ try{const ref=await addDoc(collection(db,'orders'),order);toast('Заказ сохранён! Номер: '+ref.id.slice(0,8));return ref.id;}
+ catch(e){console.error(e);toast('Не удалось сохранить заказ. Проверь подключение Firebase.');return null;}
+}
+
 function links(){
 const t=orderText();
 const q=encodeURIComponent(t);
-$('order').textContent=t;
 $('tg').href='https://t.me/Saidbid?text='+q;
 $('wa').href='https://wa.me/79897836688?text='+q;
 }
@@ -341,7 +417,7 @@ $('wa').href='https://wa.me/79897836688?text='+q;
 function render(){
 try{localStorage.setItem(KEY,JSON.stringify(cart))}catch(e){}
 
-$('count').textContent=(cart.gold?1:0)+cart.pass+cart.pass10;
+$('count').textContent=(cart.gold?1:0)+Object.keys(P).reduce((sum,k)=>sum+(cart[k]||0),0);
 $('empty').hidden=total()>0;
 $('full').hidden=!total();
 
@@ -418,12 +494,44 @@ return false;
 
 $('pid').addEventListener('input',()=>$('pid').classList.remove('bad'));
 
-$('max').onclick=$('copyOrder').onclick=()=>{
-if(hasId())copy(orderText());
+$('max').onclick=async()=>{
+if(!hasId())return;
+const tab=window.open('about:blank','_blank');
+const saved=await saveOrder();if(!saved){if(tab)tab.close();return;}
+const text=orderText();
+// MAX не гарантирует поддержку передачи готового текста через URL или системное меню отправки.
+// Поэтому открываем MAX напрямую, а заявку копируем в буфер обмена.
+if(tab)tab.location.href='https://max.ru/';else location.href='https://max.ru/';
+const fallbackCopy=()=>{
+  const area=document.createElement('textarea');
+  area.value=text;
+  area.setAttribute('readonly','');
+  area.style.position='fixed';
+  area.style.opacity='0';
+  document.body.appendChild(area);
+  area.select();
+  let ok=false;
+  try{ok=document.execCommand('copy')}catch(e){}
+  area.remove();
+  if(ok)toast('Заявка скопирована. Вставь её в чат MAX.');
+  else toast('MAX открыт. Скопируй заявку через Telegram или WhatsApp.');
+};
+if(navigator.clipboard&&window.isSecureContext){
+  navigator.clipboard.writeText(text).then(
+    ()=>toast('Заявка скопирована. Вставь её в чат MAX.'),
+    fallbackCopy
+  );
+}else fallbackCopy();
+if(!tab)toast('Разреши всплывающие окна. Заявка скопируется отдельно.');
 };
 
-$('tg').onclick=$('wa').onclick=e=>{
-if(!hasId())e.preventDefault();
+$('tg').onclick=$('wa').onclick=async e=>{
+ e.preventDefault();if(!hasId())return;
+ const target=e.currentTarget.href;
+ const tab=window.open('about:blank','_blank');
+ const saved=await saveOrder();
+ if(!saved){if(tab)tab.close();return;}
+ if(tab)tab.location.href=target;else location.href=target;
 };
 
 document.addEventListener('click',e=>{
@@ -432,7 +540,7 @@ const t=e.target;
 if(t.dataset.add){
 cart[t.dataset.add]++;
 render();
-toast(P[t.dataset.add].name+' в корзине');
+toast(P[t.dataset.add].name+' в корзину');
 }
 
 if(t.dataset.copy)copy(t.dataset.copy);
@@ -443,6 +551,65 @@ cart[t.dataset.k]=d?Math.max(0,cart[t.dataset.k]+d):0;
 render();
 }
 });
+
+function statusLabel(status){
+ const map={pending:'На проверке',processing:'В обработке',done:'Выполнен',cancelled:'Отменён'};return map[status]||'На проверке';
+}
+function statusClass(status){return status==='done'?'done':status==='cancelled'?'cancel':status==='processing'?'process':'';}
+function dateText(ts){try{return ts?.toDate?ts.toDate().toLocaleString('ru-RU'): 'Только что';}catch{return '—';}}
+function renderOrderCard(id,o,admin=false){
+ const items=(o.items||[]).map(x=>`${escapeHtml(x.name)} × ${Number(x.quantity)||1} — ${fmt(Number(x.price)||0)} ₽`).join('<br>');
+ let actions='';
+ if(admin){actions=`<div class="admin-actions"><select id="status-${id}"><option value="pending" ${o.status==='pending'?'selected':''}>На проверке</option><option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option><option value="done" ${o.status==='done'?'selected':''}>Выполнен</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Отменён</option></select><button class="btn" data-save-status="${id}">Сохранить статус</button></div>`;}
+ return `<div class="order-card"><div class="order-head"><b>Заказ #${id.slice(0,8)}</b><span class="status ${statusClass(o.status)}">${statusLabel(o.status)}</span></div><div class="muted">${dateText(o.createdAt)} · ${fmt(Number(o.total)||0)} ₽</div>${admin?`<div style="margin-top:8px">Покупатель: ${escapeHtml(o.email||'—')}<br>Игровой ID: ${escapeHtml(o.playerId||'—')} ${o.nick?'· '+escapeHtml(o.nick):''}</div>`:''}<div style="margin-top:8px">${items||'Состав не указан'}</div><div class="muted" style="margin-top:8px">${o.bonusAwarded?'🎁 Бонус зачислен':''}</div>${actions}</div>`;
+}
+function escapeHtml(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+async function changeOrderStatus(orderId,newStatus){
+ if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){toast('Нет доступа');return;}
+ try{
+  const ref=doc(db,'orders',orderId);
+  await runTransaction(db,async tx=>{
+   const snap=await tx.get(ref);if(!snap.exists())throw new Error('Заказ не найден');
+   const old=snap.data();
+   const updates={status:newStatus,updatedAt:serverTimestamp()};
+   if(newStatus==='done'&&old.status!=='done'&&!old.bonusAwarded){
+    const bonus=Math.floor((Number(old.goldAmount)||0)/1000)*10;
+    if(bonus>0){const walletRef=doc(db,'wallets',old.uid);const walletSnap=await tx.get(walletRef);const current=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;tx.set(walletRef,{uid:old.uid,balance:current+bonus,updatedAt:serverTimestamp()},{merge:true});updates.bonusAwarded=true;updates.bonusAmount=bonus;}
+    else updates.bonusAwarded=true;
+   }
+   tx.update(ref,updates);
+  });
+  toast('Статус заказа обновлён');
+ }catch(e){console.error(e);toast('Не удалось обновить заказ: '+(e.message||'ошибка'));}
+}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-save-status]');if(b){const id=b.dataset.saveStatus;changeOrderStatus(id,$('status-'+id).value);}});
+
+function watchUserData(user){
+ if(stopMyOrders)stopMyOrders();
+ const q=query(collection(db,'orders'),where('uid','==',user.uid),orderBy('createdAt','desc'));
+ stopMyOrders=onSnapshot(q,snap=>{const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));const rows=docs.map(d=>renderOrderCard(d.id,d.data()));$('myOrders').innerHTML=rows.join('')||'<p class="muted">Заказов пока нет. Оформи первую покупку!</p>';},err=>{$('myOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';console.error(err);});
+ if(stopWallet)stopWallet();
+ stopWallet=onSnapshot(doc(db,'wallets',user.uid),snap=>{const bal=snap.exists()?Number(snap.data().balance)||0:$('bonusBalance').textContent='0';$('bonusBalance').textContent=fmt(bal);},err=>console.error(err));
+}
+function watchAdminOrders(){
+ if(stopAllOrders)stopAllOrders();
+ const q=query(collection(db,'orders'),orderBy('createdAt','desc'));
+ stopAllOrders=onSnapshot(q,snap=>{const docs=snap.docs;let done=0,revenue=0;for(const d of docs){const o=d.data();if(o.status==='done'){done++;revenue+=Number(o.total)||0;}}$('statOrders').textContent=docs.length;$('statDone').textContent=done;$('statRevenue').textContent=fmt(revenue)+' ₽';$('allOrders').innerHTML=docs.map(d=>renderOrderCard(d.id,d.data(),true)).join('')||'<p class="muted">Заказов пока нет.</p>';},err=>{$('allOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';console.error(err);});
+}
+
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ $('authBox').hidden=!!user;$('userBox').hidden=!user;
+ const isAdmin=!!user&&user.emailVerified&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();$('adminBox').hidden=!isAdmin;
+ if(user){$('userEmail').textContent=user.email||'Покупатель';$('userRole').textContent=isAdmin?'Главный администратор':'Покупатель SaidBid GOLD';watchUserData(user);if(isAdmin)watchAdminOrders();else if(stopAllOrders){stopAllOrders();stopAllOrders=null;}}
+ else{if(stopMyOrders){stopMyOrders();stopMyOrders=null;}if(stopAllOrders){stopAllOrders();stopAllOrders=null;}if(stopWallet){stopWallet();stopWallet=null;}}
+});
+$('registerBtn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||password.length<6){$('authMessage').textContent='Укажи email и пароль минимум из 6 символов.';return;}try{const cred=await createUserWithEmailAndPassword(auth,email,password);await sendEmailVerification(cred.user);$('authMessage').textContent='Аккаунт создан. Подтверди email по письму, чтобы включить админ-доступ.';}catch(e){$('authMessage').textContent=authError(e);}};
+$('loginBtn').onclick=async()=>{const email=$('authEmail').value.trim(),password=$('authPassword').value;if(!email||!password){$('authMessage').textContent='Введи email и пароль.';return;}try{await signInWithEmailAndPassword(auth,email,password);$('authMessage').textContent='Вход выполнен.';}catch(e){$('authMessage').textContent=authError(e);}};
+$('logoutBtn').onclick=()=>signOut(auth).then(()=>toast('Ты вышел из аккаунта')).catch(e=>toast(authError(e)));
+function authError(e){const c=e.code||'';const m={'auth/email-already-in-use':'Этот email уже зарегистрирован.','auth/invalid-email':'Неверный формат email.','auth/weak-password':'Пароль слишком простой.','auth/invalid-credential':'Неверный email или пароль.','auth/network-request-failed':'Проблема с интернетом.'};return m[c]||e.message||'Ошибка авторизации';}
 
 function route(){
 let h=location.hash.slice(1);
