@@ -260,7 +260,7 @@ nav a::before{font-size:15px}
 <div>
 <span class="kicker">🎄 NEW YEAR EDITION · 🔥 ВЫГОДНЫЕ ЦЕНЫ</span>
 <h1>Голда для <span class="shine">Standoff 2</span></h1>
-<p class="muted">От 500 ₽ получай на 25% больше голды. Например: 2 000 ₽ = 2 500 голды. Gold Pass тоже здесь.</p>
+<p class="muted">От 100 ₽ получай на 25% больше голды. Например: 2 000 ₽ = 2 500 голды. Gold Pass тоже здесь.</p>
 <div class="row">
 <a class="btn" href="#gold">Купить голду</a>
 <a class="btn ghost" href="#pass">Gold Pass</a>
@@ -290,11 +290,11 @@ nav a::before{font-size:15px}
 <section class="page" id="p-gold">
 <h2>Купить <span class="shine">голду</span></h2>
 <div class="card calc">
-<label for="amount">Сколько рублей готов потратить (от 500 ₽)</label>
-<input id="amount" type="number" min="500" step="100" value="500" inputmode="numeric">
-<input id="range" type="range" min="500" max="10000" step="100" value="500" aria-label="Сумма покупки в рублях">
+<label for="amount">Сколько рублей готов потратить (от 100 ₽)</label>
+<input id="amount" type="number" min="100" step="100" value="100" inputmode="numeric">
+<input id="range" type="range" min="100" max="10000" step="100" value="100" aria-label="Сумма покупки в рублях">
 <div class="chips" id="chips"></div>
-<div class="price" id="sum">625 голды · 500 ₽</div>
+<div class="price" id="sum">125 голды · 100 ₽</div>
 <p class="err" id="err"></p>
 <button class="btn" id="addGold">Добавить в корзину</button>
 </div>
@@ -518,7 +518,8 @@ navigator.clipboard.writeText(text).then(()=>toast('Скопировано'),fal
 }else fallback();
 }
 
-const goldForPayment=rubles=>Math.floor((Number(rubles)||0)*1.25);\nconst CASE_MIN_GOLD=100;
+const goldForPayment=rubles=>Math.floor((Number(rubles)||0)*1.25);
+const CASE_MIN_GOLD=100;
 const total=()=>cart.gold+Object.keys(P).reduce((sum,k)=>sum+(cart[k]||0)*P[k].price,0);
 
 function orderText(){
@@ -639,18 +640,18 @@ bar();
 
 function goldValue(){
 const n=Number($('amount').value);
-return Number.isSafeInteger(n)&&n>=500&&n<=1000000?n:0;
+return Number.isSafeInteger(n)&&n>=100&&n<=1000000?n:0;
 }
 
 function calc(){
 const n=goldValue();
 $('sum').textContent=n?fmt(goldForPayment(n))+' голды · '+fmt(n)+' ₽ к оплате':'—';
-$('err').textContent=n?'Включён бонус +25%':'Введи целую сумму от 500 до 1 000 000 ₽';
+$('err').textContent=n?'Включён бонус +25%':'Введи целую сумму от 100 до 1 000 000 ₽';
 $('addGold').disabled=!n;
 if(n&&n<=10000)$('range').value=n;
 }
 
-[500,1000,2000,3000,5000].forEach(n=>{
+[100,500,1000,2000,3000,5000].forEach(n=>{
 const button=document.createElement('button');
 button.type='button';
 button.textContent=fmt(n);
@@ -1445,7 +1446,7 @@ window.setTimeout(function(){
   let toastTimer;
   function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2600);}
   function total(){return cart.gold+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0)*prices[k],0);}
-  function gold(){const n=Number($('amount').value);return Number.isSafeInteger(n)&&n>=500&&n<=1000000?n:0;}
+  function gold(){const n=Number($('amount').value);return Number.isSafeInteger(n)&&n>=100&&n<=1000000?n:0;}
   function orderText(){let a=['🔥 НОВЫЙ ЗАКАЗ — SAIDBID GOLD','🎮 Standoff 2','🆔 ID: '+($('pid').value.trim()||'(впиши ID)'),''];if($('nick').value.trim())a.push('👤 Ник: '+$('nick').value.trim());if(cart.gold)a.push('• Голда: '+fmt(Math.floor(cart.gold*1.25))+' голды — '+fmt(cart.gold)+' ₽');Object.keys(prices).forEach(k=>{if(cart[k])a.push('• '+names[k]+' × '+cart[k]+' — '+fmt(cart[k]*prices[k])+' ₽');});if(Math.floor(cart.gold*1.25)>=100)a.push('🎁 КЕЙС: после выполнения заказа откроется кейс с призом.');a.push('','ИТОГО: '+fmt(total())+' ₽','Комиссию рынка 20% берёт на себя SaidBid GOLD.');return a.join('\n');}
   function render(){try{localStorage.setItem('saidbid-so2-cart-newyear-v2',JSON.stringify(cart));}catch(e){};$('count').textContent=(cart.gold?1:0)+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0),0);$('empty').hidden=total()>0;$('full').hidden=!total();let h='';if(cart.gold)h+='<div class="item"><b>Голда: '+fmt(Math.floor(cart.gold*1.25))+' (+25%)</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0">×</button></div></div>';Object.keys(prices).forEach(k=>{if(cart[k])h+='<div class="item"><b>'+names[k]+'</b><div class="qty"><button data-k="'+k+'" data-d="-1">−</button><span>'+cart[k]+'</span><button data-k="'+k+'" data-d="1">+</button><span>'+fmt(cart[k]*prices[k])+' ₽</span></div></div>';});$('items').innerHTML=h;$('total').textContent='Итого: '+fmt(total())+' ₽';$('bar').hidden=!total()||location.hash==='#cart';$('bar').textContent='🛒 Оформить · '+fmt(total())+' ₽';refreshGift();links();}
   function links(){const text=encodeURIComponent(orderText());$('tg').href='https://t.me/Saidbid?text='+text;$('wa').href='https://wa.me/79897836688?text='+text;}
@@ -1453,8 +1454,8 @@ window.setTimeout(function(){
   function route(){const map={home:'p-home',gold:'p-gold',case:'p-case',pass:'p-pass',how:'p-how',contacts:'p-contacts',cart:'p-cart',account:'p-account'};const hash=(location.hash||'#home').slice(1);const id=map[hash]||'p-home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+hash));$('bar').hidden=!total()||hash==='cart';window.scrollTo(0,0);}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a&&prices[a.dataset.add]){cart[a.dataset.add]++;render();toast(names[a.dataset.add]+' добавлен');}const q=e.target.closest('[data-k]');if(q&&q.dataset.k in cart){const k=q.dataset.k;cart[k]=q.dataset.d==='0'?0:Math.max(0,cart[k]+Number(q.dataset.d));render();}const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast(t));else toast(t);}});
   $('amount').addEventListener('input',calc);$('range').addEventListener('input',()=>{$('amount').value=$('range').value;calc();});
-  function calc(){const n=gold();$('sum').textContent=n?fmt(Math.floor(n*1.25))+' голды · '+fmt(n)+' ₽ к оплате':'—';$('err').textContent=n?'Бонус +25% включён':'Введи сумму от 500 до 1 000 000 ₽';$('addGold').disabled=!n;if(n&&n<=10000)$('range').value=n;}
-  [500,1000,2000,3000,5000].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=fmt(n);b.onclick=()=>{$('amount').value=n;calc();};$('chips').append(b);});
+  function calc(){const n=gold();$('sum').textContent=n?fmt(Math.floor(n*1.25))+' голды · '+fmt(n)+' ₽ к оплате':'—';$('err').textContent=n?'Бонус +25% включён':'Введи сумму от 100 до 1 000 000 ₽';$('addGold').disabled=!n;if(n&&n<=10000)$('range').value=n;}
+  [100,500,1000,2000,3000,5000].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=fmt(n);b.onclick=()=>{$('amount').value=n;calc();};$('chips').append(b);});
   $('addGold').addEventListener('click',()=>{const n=gold();if(!n)return;cart.gold+=n;render();toast(fmt(Math.floor(n*1.25))+' голды добавлено');});
   
   $('max').addEventListener('click',()=>{if(!$('pid').value.trim()){toast('Сначала впиши игровой ID');$('pid').focus();return;}const t=orderText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});window.open('https://max.ru/','_blank');toast('Заявка скопирована. Вставь её в MAX.');});
