@@ -261,6 +261,7 @@ nav a::before{font-size:15px}
 <a href="#pass">Gold Pass</a>
 <a href="#how">Инфо</a>
 <a href="#contacts">Контакты</a>
+<a href="#reviews">Отзывы</a>
 <a href="#cart">Корзина<span class="badge" id="count">0</span></a>
 <a href="#account">Аккаунт</a>
 </nav>
@@ -303,7 +304,13 @@ nav a::before{font-size:15px}
 <div class="bonus-card"><h3>🎁 Бонусная программа</h3><div class="bonus-value">+10 голды</div><p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды после выполнения заказа. За заказ от 100 голды также открывается кейс с заранее назначенным призом.</p></div>
 <div class="card"><h3>Комиссия рынка — 20%</h3><p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p></div>
 </div>
-<div class="card" style="margin-top:18px"><h3>⭐ Отзывы покупателей</h3><p class="muted" style="margin:6px 0 12px">Отзывы после выполненных заказов.</p><div id="publicReviews" class="muted">Загрузка отзывов…</div></div>
+
+</section>
+
+<section class="page" id="p-reviews">
+<h2>⭐ Отзывы <span class="shine">покупателей</span></h2>
+<p class="muted" style="margin:-10px 0 18px">Читай отзывы покупателей SaidBid GOLD.</p>
+<div class="card"><div id="publicReviews" class="muted">Загрузка отзывов…</div></div>
 </section>
 
 <section class="page" id="p-gold">
@@ -1537,7 +1544,7 @@ window.setTimeout(function(){
   function render(){try{localStorage.setItem('saidbid-so2-cart-newyear-v2',JSON.stringify(cart));}catch(e){};$('count').textContent=(cart.gold?1:0)+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0),0);$('empty').hidden=total()>0;$('full').hidden=!total();let h='';if(cart.gold)h+='<div class="item"><b>Голда: '+fmt(cart.gold>=700?Math.floor(cart.gold*1.25):cart.gold)+(cart.gold>=700?' (+25%)':' (без бонуса)')+'</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0">×</button></div></div>';Object.keys(prices).forEach(k=>{if(cart[k])h+='<div class="item"><b>'+names[k]+'</b><div class="qty"><button data-k="'+k+'" data-d="-1">−</button><span>'+cart[k]+'</span><button data-k="'+k+'" data-d="1">+</button><span>'+fmt(cart[k]*prices[k])+' ₽</span></div></div>';});$('items').innerHTML=h;$('total').textContent='Итого: '+fmt(total())+' ₽';$('bar').hidden=!total()||location.hash==='#cart';$('bar').textContent='🛒 Оформить · '+fmt(total())+' ₽';refreshGift();links();}
   function links(){const text=encodeURIComponent(orderText());$('tg').href='https://t.me/Saidbid?text='+text;$('wa').href='https://wa.me/79897836688?text='+text;}
   function refreshGift(){const status=$('caseStatus');if(status)status.textContent='Кейс появится после выполнения подходящего заказа.';}
-  function route(){const map={home:'p-home',gold:'p-gold',case:'p-case',pass:'p-pass',how:'p-how',contacts:'p-contacts',cart:'p-cart',account:'p-account'};const hash=(location.hash||'#home').slice(1);const id=map[hash]||'p-home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+hash));$('bar').hidden=!total()||hash==='cart';window.scrollTo(0,0);}
+  function route(){const map={home:'p-home',gold:'p-gold',case:'p-case',pass:'p-pass',how:'p-how',contacts:'p-contacts',reviews:'p-reviews',cart:'p-cart',account:'p-account'};const hash=(location.hash||'#home').slice(1);const id=map[hash]||'p-home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+hash));$('bar').hidden=!total()||hash==='cart';window.scrollTo(0,0);}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a&&prices[a.dataset.add]){cart[a.dataset.add]++;render();toast(names[a.dataset.add]+' добавлен');}const q=e.target.closest('[data-k]');if(q&&q.dataset.k in cart){const k=q.dataset.k;cart[k]=q.dataset.d==='0'?0:Math.max(0,cart[k]+Number(q.dataset.d));render();}const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast(t));else toast(t);}});
   $('amount').addEventListener('input',calc);$('range').addEventListener('input',()=>{$('amount').value=$('range').value;calc();});
   function calc(){const n=gold();const result=n>=700?Math.floor(n*1.25):n;$('sum').textContent=n?fmt(result)+' голды · '+fmt(n)+' ₽ к оплате':'—';$('err').textContent=n?(n>=700?'Бонус +25% включён':'Бонус +25% действует от 700 голды'):'Введи сумму от 100 до 1 000 000 ₽';$('addGold').disabled=!n;if(n&&n<=10000)$('range').value=n;}
