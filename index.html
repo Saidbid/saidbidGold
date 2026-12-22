@@ -310,6 +310,13 @@ nav a::before{font-size:15px}
 <section class="page" id="p-reviews">
 <h2>⭐ Отзывы <span class="shine">покупателей</span></h2>
 <p class="muted" style="margin:-10px 0 18px">Читай отзывы покупателей SaidBid GOLD.</p>
+<div class="card" style="margin-bottom:16px">
+<h3 style="margin-bottom:8px">Оставить отзыв</h3>
+<p class="muted" style="margin-bottom:12px">Оставить отзыв может любой зарегистрированный пользователь. Отзыв появится после проверки администратором.</p>
+<div class="review-stars"><label for="public-review-rating">Оценка:</label><select id="public-review-rating"><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div>
+<textarea id="public-review-comment" maxlength="500" placeholder="Напиши, что понравилось или что можно улучшить..."></textarea>
+<div class="row" style="margin-top:12px"><button class="btn" type="button" id="public-review-submit">⭐ Отправить отзыв</button><span class="muted" id="public-review-hint">Для отправки войди в аккаунт.</span></div>
+</div>
 <div class="card"><div id="publicReviews" class="muted">Загрузка отзывов…</div></div>
 </section>
 
@@ -966,6 +973,20 @@ else {status='<span class="status process">Кейс доступен</span>';act
 return `<div class="order-card"><div class="order-head"><b>Кейс за заказ #${o.id.slice(0,8)}</b>${status}</div><p class="muted">Заказ выполнен · ${dateText(o.updatedAt||o.createdAt)}</p>${action}</div>`;
 }).join('');
 }
+async function submitPublicReview(){
+if(!currentUser){toast('Сначала войди или создай аккаунт');return;}
+const rating=Number($('public-review-rating')?.value||5);
+const comment=$('public-review-comment')?.value.trim()||'';
+if(!Number.isInteger(rating)||rating<1||rating>5){toast('Выбери оценку от 1 до 5');return;}
+if(comment.length<3){toast('Напиши комментарий минимум из 3 символов');return;}
+const button=$('public-review-submit');button.disabled=true;button.textContent='Отправка…';
+try{
+await addDoc(collection(db,'reviews'),{uid:currentUser.uid,email:currentUser.email||'',rating,comment:comment.slice(0,500),status:'pending',createdAt:serverTimestamp()});
+$('public-review-comment').value='';toast('Спасибо! Отзыв отправлен на проверку.');
+}catch(e){console.error(e);toast('Не удалось отправить отзыв: '+(e.message||e.code));}
+finally{button.disabled=false;button.textContent='⭐ Отправить отзыв';}
+}
+
 function watchPublicReviews(){
 if(stopPublicReviews)stopPublicReviews();
 const q=query(collection(db,'reviews'),where('status','==','approved'));
@@ -1350,6 +1371,7 @@ const accountTab=e.target.closest('[data-account-tab]');if(accountTab){document.
 const tab=e.target.closest('[data-admin-tab]');if(tab){document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('[data-admin-panel]').forEach(x=>x.classList.toggle('active',x.dataset.adminPanel===tab.dataset.adminTab));}
 });
 
+$('public-review-submit').addEventListener('click',submitPublicReview);
 $('withdrawBtn').addEventListener('click',requestWithdrawal);
 $('walletAddBtn').addEventListener('click',()=>changeWalletBalance(1));
 $('walletRemoveBtn').addEventListener('click',()=>changeWalletBalance(-1));
