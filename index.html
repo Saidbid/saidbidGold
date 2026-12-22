@@ -108,6 +108,21 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:4;opac
 .pass-card-new::after{content:"❄";position:absolute;right:18px;top:10px;color:#d9f3ff66;font-size:28px}
 .pass-card-new .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#176b49,#123b2b)}
 .pass-card-new.featured .art{background:repeating-linear-gradient(135deg,#ffffff18 0 10px,transparent 10px 22px),linear-gradient(135deg,#8b5cff,#c43b67)}
+
+.case-card{position:relative;overflow:hidden;text-align:center;border:1px solid #ffc53d88;background:radial-gradient(circle at 50% 0,#60420f88,transparent 55%),linear-gradient(160deg,#211a2b,#101018)}
+.case-box{width:150px;height:130px;margin:18px auto;display:grid;place-items:center;font-size:76px;filter:drop-shadow(0 0 24px #ffc53d66);transition:transform .35s}
+.case-box.opening{animation:caseShake .18s linear infinite}
+@keyframes caseShake{0%,100%{transform:rotate(-5deg) scale(1)}50%{transform:rotate(5deg) scale(1.08)}}
+.case-reward{font:800 clamp(26px,6vw,42px) Unbounded,sans-serif;color:var(--gold);min-height:56px;margin:14px 0;text-shadow:0 0 24px #ffc53d66}
+.case-note{font-size:13px;color:var(--muted);max-width:560px;margin:10px auto}
+.case-order{margin-top:12px;padding:14px;border:1px solid #ffc53d66;border-radius:14px;background:#ffc53d0b}
+.case-reel-window{overflow:hidden;position:relative;margin:12px 0;border:1px solid #ffc53d77;border-radius:12px;background:#090910;padding:12px 0}
+.case-reel-track{display:flex;gap:10px;width:max-content;animation:caseReelMove 2.6s cubic-bezier(.08,.72,.12,1) forwards}
+.case-reel-card{width:88px;height:76px;flex:none;display:grid;place-items:center;border:1px solid #5b536d;border-radius:10px;background:linear-gradient(145deg,#282238,#11101a);font:800 17px Unbounded,sans-serif;color:#f4f1e8}
+.case-reel-card.win{border-color:var(--gold);color:var(--gold);box-shadow:0 0 18px #ffc53d55}
+.case-reel-result{font:800 22px Unbounded,sans-serif;color:var(--gold);padding:12px;text-align:center;animation:caseWin .45s ease both}
+@keyframes caseReelMove{from{transform:translateX(0)}to{transform:translateX(var(--case-stop-x, -34%))}}
+@keyframes caseWin{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:720px){
 header{background:#0a0a0ff5;backdrop-filter:none;padding-top:env(safe-area-inset-top)}
@@ -115,11 +130,12 @@ header{background:#0a0a0ff5;backdrop-filter:none;padding-top:env(safe-area-inset
 .brand{min-width:0}
 .brand-name{font-size:clamp(11px,3.5vw,14px)}
 .avatar{width:40px;height:40px}
-nav{position:fixed;left:7px;right:7px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding:5px;border-radius:22px;background:#15141ff7;border:1px solid #ffc53d55;box-shadow:0 10px 40px #000c,0 0 30px #ff9d2a33}
+nav{position:fixed;left:7px;right:7px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:8;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:2px;padding:5px;border-radius:22px;background:#15141ff7;border:1px solid #ffc53d55;box-shadow:0 10px 40px #000c,0 0 30px #ff9d2a33}
 nav a{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:6px 1px;font-size:clamp(8px,2.4vw,10px);line-height:1.15;white-space:normal;overflow-wrap:anywhere;border-radius:16px}
 nav a::before{font-size:clamp(15px,4.5vw,19px);line-height:1.3}
 nav a[href="#home"]::before{content:"🏠"}
 nav a[href="#gold"]::before{content:"🪙"}
+nav a[href="#case"]::before{content:"🎁"}
 nav a[href="#pass"]::before{content:"🎫"}
 nav a[href="#how"]::before{content:"❓"}
 nav a[href="#contacts"]::before{content:"💬"}
@@ -194,6 +210,7 @@ nav a::before{font-size:15px}
 <nav>
 <a href="#home">Главная</a>
 <a href="#gold">Голда</a>
+<a href="#case">Кейс</a>
 <a href="#pass">Gold Pass</a>
 <a href="#how">Инфо</a>
 <a href="#contacts">Контакты</a>
@@ -215,7 +232,7 @@ nav a::before{font-size:15px}
 <div>
 <span class="kicker">🎄 NEW YEAR EDITION · 🔥 ВЫГОДНЫЕ ЦЕНЫ</span>
 <h1>Голда для <span class="shine">Standoff 2</span></h1>
-<p class="muted">100 голды = 100 ₽. Заявки принимаем от 100 голды. Gold Pass тоже здесь.</p>
+<p class="muted">От 500 ₽ получай на 25% больше голды. Например: 2 000 ₽ = 2 500 голды. Gold Pass тоже здесь.</p>
 <div class="row">
 <a class="btn" href="#gold">Купить голду</a>
 <a class="btn ghost" href="#pass">Gold Pass</a>
@@ -231,12 +248,12 @@ nav a::before{font-size:15px}
 </svg>
 </div>
 </div>
-<div class="ticker"><div>❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★ ❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА 100 = 100 ₽ ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★</div></div>
+<div class="ticker"><div>❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА +25% БОНУС ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★ ❄️ НОВОГОДНЕЕ ПРЕДЛОЖЕНИЕ ★ ГОЛДА +25% БОНУС ★ GOLD PASS + 1 УРОВЕНЬ 120 ₽ ★ +10 УРОВНЕЙ 900 ₽ ★ +20 УРОВНЕЙ 1 650 ₽ ★ +45 УРОВНЕЙ 2 650 ₽ ★</div></div>
 <div class="grid" style="margin-top:40px">
-<div class="card"><h3>🔥 Дешевле, чем в игре</h3><p class="muted">1 ₽ за 1 голду, сумма считается сразу.</p></div>
+<div class="card"><h3>🔥 Больше голды</h3><p class="muted">К каждой покупке голды добавляется 25% бонуса. Например, 2 000 ₽ = 2 500 голды.</p></div>
 <div class="card"><h3>Удобный заказ</h3><p class="muted">Telegram, WhatsApp или MAX — как тебе проще.</p></div>
 <div class="card"><h3>Напрямую</h3><p class="muted">Заявку принимает владелец — SaidBid.</p></div>
-<div class="bonus-card"><h3>🎁 Бонусная программа</h3><div class="bonus-value">+10 голды</div><p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды. Бонус появляется только после того, как администратор подтвердит выполнение заказа.</p></div>
+<div class="bonus-card"><h3>🎁 Бонусная программа</h3><div class="bonus-value">+10 голды</div><p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды. Дополнительно за выполненный заказ от 100 голды начисляется +5 голды из кейса. Бонусы появляются после подтверждения выполнения заказа.</p></div>
 <div class="card"><h3>Комиссия рынка — 20%</h3><p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p></div>
 </div>
 </section>
@@ -244,13 +261,27 @@ nav a::before{font-size:15px}
 <section class="page" id="p-gold">
 <h2>Купить <span class="shine">голду</span></h2>
 <div class="card calc">
-<label for="amount">Сколько голды нужно (от 100)</label>
-<input id="amount" type="number" min="100" step="1" value="500" inputmode="numeric">
-<input id="range" type="range" min="100" max="10000" step="100" value="500" aria-label="Количество голды">
+<label for="amount">Сколько рублей готов потратить (от 500 ₽)</label>
+<input id="amount" type="number" min="500" step="100" value="500" inputmode="numeric">
+<input id="range" type="range" min="500" max="10000" step="100" value="500" aria-label="Сумма покупки в рублях">
 <div class="chips" id="chips"></div>
-<div class="price" id="sum">500 ₽</div>
+<div class="price" id="sum">625 голды · 500 ₽</div>
 <p class="err" id="err"></p>
 <button class="btn" id="addGold">Добавить в корзину</button>
+</div>
+</section>
+
+
+<section class="page" id="p-case">
+<h2>🎄 Новогодний <span class="shine">кейс</span></h2>
+<div class="card case-card">
+<span class="kicker">FREE NEW YEAR CASE</span>
+<p class="muted">🎁 За выполненный заказ, в котором было не менее 100 голды, начисляется фиксированный бонус +5 голды. Никаких случайных ставок и доплаты.</p>
+<div class="case-box" id="caseBox" aria-hidden="true">🔒</div>
+<div class="case-reward" id="caseReward">+5 голды за выполненный заказ</div>
+<p class="case-note" id="caseStatus">Кейс появится в личном кабинете после того, как заказ получит статус «Выполнен».</p>
+<button class="btn" id="openCaseBtn">Перейти к моим заказам</button>
+<p class="case-note">Прокрутка — только анимация: награда всегда +5 голды. Она начисляется в кошелёк один раз после подтверждения заказа и доступна для вывода.</p>
 </div>
 </section>
 
@@ -370,6 +401,8 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,serverTimestamp,getDoc,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
+if(!window.__saidbidFallbackActive){
+
 const firebaseConfig={
 apiKey:"AIzaSyBlA5lB-Nf_ec-gRuobGT1wjIa_DFshyzk",
 authDomain:"saidbid-gold.firebaseapp.com",
@@ -444,6 +477,7 @@ navigator.clipboard.writeText(text).then(()=>toast('Скопировано'),fal
 }else fallback();
 }
 
+const goldForPayment=rubles=>Math.floor((Number(rubles)||0)*1.25);
 const total=()=>cart.gold+Object.keys(P).reduce((sum,k)=>sum+(cart[k]||0)*P[k].price,0);
 
 function orderText(){
@@ -458,7 +492,8 @@ const lines=[
 if($('nick').value.trim())lines.push('👤 Ник: '+$('nick').value.trim());
 lines.push('','🛒 МОЙ ЗАКАЗ:');
 
-if(cart.gold)lines.push('• Голда: '+fmt(cart.gold)+' — '+fmt(cart.gold)+' ₽');
+if(cart.gold)lines.push('• Голда: '+fmt(goldForPayment(cart.gold))+' голды — '+fmt(cart.gold)+' ₽ (включая +25% бонус)');
+if(goldForPayment(cart.gold)>=100)lines.push('🎁 КЕЙС: после статуса «Выполнен» начислится +5 бонусной голды в кошелёк.');
 
 for(const k in P){
 if(cart[k])lines.push('• '+P[k].name+' × '+cart[k]+' — '+fmt(cart[k]*P[k].price)+' ₽');
@@ -479,7 +514,7 @@ return lines.join('\n');
 
 function orderItems(){
 const items=[];
-if(cart.gold)items.push({name:'Голда',quantity:cart.gold,price:cart.gold});
+if(cart.gold)items.push({name:'Голда (+25% бонус)',quantity:goldForPayment(cart.gold),price:cart.gold});
 for(const k in P){
 if(cart[k])items.push({name:P[k].name,quantity:cart[k],price:P[k].price*cart[k]});
 }
@@ -503,7 +538,9 @@ playerId:pid,
 nick:$('nick').value.trim(),
 items:orderItems(),
 total:total(),
-goldAmount:cart.gold||0,
+goldAmount:cart.gold?goldForPayment(cart.gold):0,
+caseEligible:goldForPayment(cart.gold)>=100,
+caseRewardAwarded:false,
 status:'pending',
 bonusAwarded:false,
 createdAt:serverTimestamp(),
@@ -542,7 +579,7 @@ $('full').hidden=!total();
 let html='';
 
 if(cart.gold){
-html+='<div class="item"><b>Голда: '+fmt(cart.gold)+'</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0" aria-label="Удалить">×</button></div></div>';
+html+='<div class="item"><b>Голда: '+fmt(goldForPayment(cart.gold))+' <small class="muted">(+25%)</small></b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0" aria-label="Удалить">×</button></div></div>';
 }
 
 for(const k in P){
@@ -553,24 +590,25 @@ html+='<div class="item"><b>'+P[k].name+'</b><div class="qty"><button data-k="'+
 
 $('items').innerHTML=html;
 $('total').textContent='Итого: '+fmt(total())+' ₽';
+if(typeof refreshCaseState==='function')refreshCaseState();
 links();
 bar();
 }
 
 function goldValue(){
 const n=Number($('amount').value);
-return Number.isSafeInteger(n)&&n>=100&&n<=1000000?n:0;
+return Number.isSafeInteger(n)&&n>=500&&n<=1000000?n:0;
 }
 
 function calc(){
 const n=goldValue();
-$('sum').textContent=n?fmt(n)+' ₽':'—';
-$('err').textContent=n?'':'Введи целое число от 100 до 1 000 000';
+$('sum').textContent=n?fmt(goldForPayment(n))+' голды · '+fmt(n)+' ₽ к оплате':'—';
+$('err').textContent=n?'Включён бонус +25%':'Введи целую сумму от 500 до 1 000 000 ₽';
 $('addGold').disabled=!n;
 if(n&&n<=10000)$('range').value=n;
 }
 
-[100,300,500,1000,3000,5000].forEach(n=>{
+[500,1000,2000,3000,5000].forEach(n=>{
 const button=document.createElement('button');
 button.type='button';
 button.textContent=fmt(n);
@@ -592,7 +630,7 @@ const n=goldValue();
 if(!n)return;
 cart.gold+=n;
 render();
-toast(fmt(n)+' голды в корзине');
+toast(fmt(goldForPayment(n))+' голды добавлено · '+fmt(n)+' ₽');
 });
 
 $('nick').addEventListener('input',links);
@@ -716,7 +754,8 @@ return `<div class="order-card">
 <div class="muted">${dateText(o.createdAt)} · ${fmt(Number(o.total)||0)} ₽</div>
 ${admin?`<div style="margin-top:8px">Покупатель: ${escapeHtml(o.email||'—')}<br>Игровой ID: ${escapeHtml(o.playerId||'—')} ${o.nick?'· '+escapeHtml(o.nick):''}</div>`:''}
 <div style="margin-top:8px">${items||'Состав не указан'}</div>
-<div class="muted" style="margin-top:8px">${o.bonusAwarded?'🎁 Бонус зачислен':''}</div>
+<div class="muted" style="margin-top:8px">${o.bonusAwarded?'🎁 Бонус зачислен':''}${o.caseRewardAwarded?' · +5 голды за кейс зачислено в кошелёк':''}</div>
+${!admin&&o.status==='done'&&o.caseRewardAwarded?`<div class="case-order"><b>🎁 Подарочный кейс готов</b><p class="muted" style="margin:6px 0">Награда +5 голды уже зачислена в кошелёк. Прокрутка показывает получение подарка.</p><button class="btn" data-open-case="${id}">Открыть кейс</button><div id="case-reel-${id}"></div></div>`:''}
 ${actions}
 </div>`;
 }
@@ -737,24 +776,44 @@ if(!snap.exists())throw new Error('Заказ не найден');
 const old=snap.data();
 const updates={status:newStatus,updatedAt:serverTimestamp()};
 
-if(newStatus==='done'&&old.status!=='done'&&!old.bonusAwarded){
-const bonus=Math.floor((Number(old.goldAmount)||0)/1000)*10;
+if(newStatus==='done'&&old.status!=='done'){
+const regularBonus=old.bonusAwarded?0:Math.floor((Number(old.goldAmount)||0)/1000)*10;
+const caseBonus=old.caseEligible&& !old.caseRewardAwarded ? 5 : 0;
+const totalBonus=regularBonus+caseBonus;
+const walletEmail=String(old.email||'').trim().toLowerCase();
 
-if(bonus>0){
-const walletRef=doc(db,'wallets',old.uid);
-const walletSnap=await tx.get(walletRef);
-const current=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
+if(totalBonus>0){
+  const walletRef=doc(db,'wallets',walletEmail);
+  const walletSnap=await tx.get(walletRef);
+  const current=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
+  tx.set(walletRef,{
+    uid:old.uid,
+    email:walletEmail,
+    balance:current+totalBonus,
+    updatedAt:serverTimestamp()
+  },{merge:true});
 
-tx.set(walletRef,{
-uid:old.uid,
-balance:current+bonus,
-updatedAt:serverTimestamp()
-},{merge:true});
+  const historyRef=doc(collection(db,'walletHistory'));
+  const reasonParts=[];
+  if(regularBonus>0)reasonParts.push('бонус программы');
+  if(caseBonus>0)reasonParts.push('подарочный кейс +5');
+  tx.set(historyRef,{
+    uid:old.uid,
+    email:walletEmail,
+    amount:totalBonus,
+    reason:'За выполненный заказ #'+orderId.slice(0,8)+': '+reasonParts.join(', '),
+    createdAt:serverTimestamp()
+  });
+}
 
-updates.bonusAwarded=true;
-updates.bonusAmount=bonus;
-}else{
-updates.bonusAwarded=true;
+if(!old.bonusAwarded){
+  updates.bonusAwarded=true;
+  updates.bonusAmount=regularBonus;
+}
+if(old.caseEligible&&!old.caseRewardAwarded){
+  updates.caseRewardAwarded=true;
+  updates.caseRewardAmount=5;
+  updates.caseRewardAt=serverTimestamp();
 }
 }
 
@@ -902,7 +961,7 @@ $('myWithdrawals').textContent='Не удалось загрузить заяв�
 function watchMyWalletHistory(user){
 if(stopMyHistory)stopMyHistory();
 
-const q=query(collection(db,'walletHistory'),where('uid','==',user.uid));
+const q=query(collection(db,'walletHistory'),where('email','==',emailKey(user)));
 
 stopMyHistory=onSnapshot(q,snap=>{
 const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
@@ -950,7 +1009,8 @@ if(!withdrawalSnap.exists())throw new Error('Заявка не найдена');
 const w=withdrawalSnap.data();
 if(w.status!=='pending')throw new Error('Заявка уже обработана');
 
-const walletRef=doc(db,'wallets',w.uid);
+const walletEmail=String(w.email||'').trim().toLowerCase();
+const walletRef=doc(db,'wallets',walletEmail);
 const walletSnap=await tx.get(walletRef);
 const balance=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
 
@@ -971,6 +1031,7 @@ const historyRef=doc(collection(db,'walletHistory'));
 
 tx.set(historyRef,{
 uid:w.uid,
+email:walletEmail,
 amount:-w.amount,
 reason:'Вывод бонусной голды',
 withdrawalId:id,
@@ -1177,6 +1238,32 @@ $('myOrders').textContent='Войди в аккаунт, чтобы увидет
 }
 });
 
+
+// На странице кейса переход в личный кабинет: открыть его можно только у выполненного заказа.
+$('openCaseBtn').addEventListener('click',()=>{location.hash='#account';});
+
+// Анимация кейса. Награда заранее фиксирована: +5 голды, повторное нажатие не начисляет бонус.
+document.addEventListener('click',e=>{
+  const button=e.target.closest('[data-open-case]');
+  if(!button)return;
+  const orderId=button.dataset.openCase;
+  const target=$('case-reel-'+orderId);
+  if(!target||button.disabled)return;
+  button.disabled=true;
+  button.textContent='Кейс открывается…';
+  const cards=['1','10','50','15','70','100','5','1','10','50','15','70','100'];
+  target.innerHTML='<div class="case-reel-window"><div class="case-reel-track" style="animation:none">'+cards.map((v,i)=>'<div class="case-reel-card '+(i===6?'win':'')+'">'+v+' <small>G</small></div>').join('')+'</div></div>';
+  const reelWindow=target.querySelector('.case-reel-window');
+  const track=target.querySelector('.case-reel-track');
+  const winningCard=track.querySelector('.case-reel-card.win');
+  const stopDistance=winningCard.offsetLeft+winningCard.offsetWidth/2-reelWindow.clientWidth/2;
+  track.style.setProperty('--case-stop-x',(-stopDistance)+'px');
+  requestAnimationFrame(()=>{track.style.animation='caseReelMove 2.6s cubic-bezier(.08,.72,.12,1) forwards';});
+  window.setTimeout(()=>{
+    target.innerHTML='<div class="case-reel-result">🎉 +5 ГОЛДЫ ЗАЧИСЛЕНО!</div><p class="muted">Награда за этот заказ уже находится в твоём кошельке и доступна для вывода.</p>';
+    button.textContent='Кейс открыт';
+  },2700);
+});
 // НАВИГАЦИЯ ПО СТРАНИЦАМ — ИСПРАВЛЕННАЯ ФУНКЦИЯ
 
 function route(){
@@ -1185,6 +1272,7 @@ const hash=(location.hash||'#home').slice(1);
 const pages={
 home:'p-home',
 gold:'p-gold',
+case:'p-case',
 pass:'p-pass',
 how:'p-how',
 contacts:'p-contacts',
@@ -1214,7 +1302,45 @@ route();
 render();
 calc();
 
+window.__saidbidCoreReady=true;
 console.log('SaidBid GOLD: сайт загружен без ошибок инициализации.');
+}
 </script>
+<script>
+// Резервная работа интерфейса: навигация, калькулятор, корзина и подарок
+// остаются рабочими, даже если браузер не смог загрузить Firebase SDK.
+window.setTimeout(function(){
+  if(window.__saidbidCoreReady) return;
+  window.__saidbidFallbackActive=true;
+  const $=id=>document.getElementById(id);
+  const fmt=n=>Number(n||0).toLocaleString('ru-RU');
+  const prices={pass:1000,pass10:1500,lvl1:120,lvl10:900,lvl20:1650,lvl45:2650};
+  const names={pass:'Gold Pass',pass10:'Gold Pass + 10 уровней',lvl1:'Дополнительный уровень ×1',lvl10:'Дополнительные уровни ×10',lvl20:'Дополнительные уровни ×20',lvl45:'Дополнительные уровни ×45'};
+  let cart={gold:0,pass:0,pass10:0,lvl1:0,lvl10:0,lvl20:0,lvl45:0};
+  try{const x=JSON.parse(localStorage.getItem('saidbid-so2-cart-newyear-v2'))||{};Object.keys(cart).forEach(k=>{if(Number.isInteger(x[k])&&x[k]>0)cart[k]=x[k];});}catch(e){}
+  let toastTimer;
+  function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2600);}
+  function total(){return cart.gold+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0)*prices[k],0);}
+  function gold(){const n=Number($('amount').value);return Number.isSafeInteger(n)&&n>=500&&n<=1000000?n:0;}
+  function orderText(){let a=['🔥 НОВЫЙ ЗАКАЗ — SAIDBID GOLD','🎮 Standoff 2','🆔 ID: '+($('pid').value.trim()||'(впиши ID)'),''];if($('nick').value.trim())a.push('👤 Ник: '+$('nick').value.trim());if(cart.gold)a.push('• Голда: '+fmt(Math.floor(cart.gold*1.25))+' голды — '+fmt(cart.gold)+' ₽');Object.keys(prices).forEach(k=>{if(cart[k])a.push('• '+names[k]+' × '+cart[k]+' — '+fmt(cart[k]*prices[k])+' ₽');});if(Math.floor(cart.gold*1.25)>=100)a.push('🎁 КЕЙС: после статуса «Выполнен» начислится +5 бонусной голды в кошелёк.');a.push('','ИТОГО: '+fmt(total())+' ₽','Комиссию рынка 20% берёт на себя SaidBid GOLD.');return a.join('\n');}
+  function render(){try{localStorage.setItem('saidbid-so2-cart-newyear-v2',JSON.stringify(cart));}catch(e){};$('count').textContent=(cart.gold?1:0)+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0),0);$('empty').hidden=total()>0;$('full').hidden=!total();let h='';if(cart.gold)h+='<div class="item"><b>Голда: '+fmt(Math.floor(cart.gold*1.25))+' (+25%)</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0">×</button></div></div>';Object.keys(prices).forEach(k=>{if(cart[k])h+='<div class="item"><b>'+names[k]+'</b><div class="qty"><button data-k="'+k+'" data-d="-1">−</button><span>'+cart[k]+'</span><button data-k="'+k+'" data-d="1">+</button><span>'+fmt(cart[k]*prices[k])+' ₽</span></div></div>';});$('items').innerHTML=h;$('total').textContent='Итого: '+fmt(total())+' ₽';$('bar').hidden=!total()||location.hash==='#cart';$('bar').textContent='🛒 Оформить · '+fmt(total())+' ₽';refreshGift();links();}
+  function links(){const text=encodeURIComponent(orderText());$('tg').href='https://t.me/Saidbid?text='+text;$('wa').href='https://wa.me/79897836688?text='+text;}
+  function refreshGift(){$('openCaseBtn').disabled=false;$('caseStatus').textContent='Кейс появится в личном кабинете после того, как заказ получит статус «Выполнен».';$('caseReward').textContent='+5 голды за выполненный заказ';$('caseBox').textContent='🔒';}
+  function route(){const map={home:'p-home',gold:'p-gold',case:'p-case',pass:'p-pass',how:'p-how',contacts:'p-contacts',cart:'p-cart',account:'p-account'};const hash=(location.hash||'#home').slice(1);const id=map[hash]||'p-home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+hash));$('bar').hidden=!total()||hash==='cart';window.scrollTo(0,0);}
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a&&prices[a.dataset.add]){cart[a.dataset.add]++;render();toast(names[a.dataset.add]+' добавлен');}const q=e.target.closest('[data-k]');if(q&&q.dataset.k in cart){const k=q.dataset.k;cart[k]=q.dataset.d==='0'?0:Math.max(0,cart[k]+Number(q.dataset.d));render();}const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast(t));else toast(t);}});
+  $('amount').addEventListener('input',calc);$('range').addEventListener('input',()=>{$('amount').value=$('range').value;calc();});
+  function calc(){const n=gold();$('sum').textContent=n?fmt(Math.floor(n*1.25))+' голды · '+fmt(n)+' ₽ к оплате':'—';$('err').textContent=n?'Бонус +25% включён':'Введи сумму от 500 до 1 000 000 ₽';$('addGold').disabled=!n;if(n&&n<=10000)$('range').value=n;}
+  [500,1000,2000,3000,5000].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=fmt(n);b.onclick=()=>{$('amount').value=n;calc();};$('chips').append(b);});
+  $('addGold').addEventListener('click',()=>{const n=gold();if(!n)return;cart.gold+=n;render();toast(fmt(Math.floor(n*1.25))+' голды добавлено');});
+  $('openCaseBtn').addEventListener('click',()=>{location.hash='#account';});
+  $('max').addEventListener('click',()=>{if(!$('pid').value.trim()){toast('Сначала впиши игровой ID');$('pid').focus();return;}const t=orderText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});window.open('https://max.ru/','_blank');toast('Заявка скопирована. Вставь её в MAX.');});
+  function send(e){e.preventDefault();if(!$('pid').value.trim()){toast('Сначала впиши игровой ID');$('pid').focus();return;}const url=e.currentTarget.id==='tg'?'https://t.me/Saidbid?text=':'https://wa.me/79897836688?text=';const w=window.open(url+encodeURIComponent(orderText()),'_blank');if(!w)location.href=url+encodeURIComponent(orderText());}
+  $('tg').addEventListener('click',send);$('wa').addEventListener('click',send);$('nick').addEventListener('input',links);$('pid').addEventListener('input',links);
+  $('loginBtn').addEventListener('click',()=>{$('authMessage').textContent='Для входа нужен интернет и доступ к Firebase. Обнови страницу или проверь подключение.';});$('registerBtn').addEventListener('click',()=>{$('authMessage').textContent='Для регистрации нужен интернет и доступ к Firebase. Обнови страницу или проверь подключение.';});
+  window.addEventListener('hashchange',route);route();calc();render();
+  console.warn('SaidBid GOLD: включён резервный режим интерфейса; Firebase не загрузился.');
+},4500);
+</script>
+
 </body>
 </html>
