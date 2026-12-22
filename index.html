@@ -242,7 +242,7 @@ nav a::before{font-size:15px}
 .support-admin-threads{max-height:105px;overflow:auto;border-top:1px solid #34313c;padding:6px;display:flex;gap:5px;flex-wrap:wrap}.support-admin-threads button{font-size:10px;background:#282331;color:#ffe0a0;border:1px solid #51402a;border-radius:8px;padding:6px;cursor:pointer}
 @media(max-width:480px){.support-toggle{left:10px;bottom:12px}.support-panel{left:10px;bottom:66px;width:calc(100vw - 20px)}}
 
-.account-sections{display:grid;gap:14px;margin-top:18px}.account-section{margin:0}.account-section>h3{margin-bottom:6px}.account-section>.muted{margin-bottom:12px}
+.account-tabs{display:flex;gap:8px;overflow-x:auto;white-space:nowrap;margin:18px 0 12px;padding:8px;background:#11111af2;border:1px solid var(--line);border-radius:15px;scrollbar-width:thin}.account-tabs button{flex:0 0 auto;border:1px solid var(--line);border-radius:11px;background:#0b0b12;color:var(--text);padding:10px 13px;font:800 12px Manrope;cursor:pointer}.account-tabs button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17100a;border-color:transparent}.account-panel{display:none}.account-panel.active{display:block}.account-panel>.card{margin:0}.account-panel h3{margin-bottom:8px}.admin-users-list{display:grid;gap:10px}.admin-user-card{padding:13px;border:1px solid var(--line);border-radius:13px;background:#0d0d15;overflow-wrap:anywhere}.admin-user-card .balance{color:var(--gold);font:800 17px Unbounded;margin-top:5px}
 </style>
 </head>
 <body>
@@ -396,11 +396,14 @@ nav a::before{font-size:15px}
 <div class="card" id="userBox" hidden>
 <div class="profile"><span class="avatar">SB</span><span><strong id="userEmail">Аккаунт</strong><small id="userRole">Покупатель SaidBid GOLD</small></span></div>
 <div class="bonus-card"><h3>🎁 Бонусный кошелёк</h3><div class="bonus-value"><span id="bonusBalance">0</span> голды</div><p class="muted" id="bonusProgress">Подтверждённые покупки учитываются в прогрессе бонусов.</p></div>
-<div class="account-sections">
-<div class="card account-section"><h3>🆕 Новые заказы</h3><p class="muted">Заявки, которые ещё проверяются или находятся в работе.</p><div id="myNewOrders" class="muted">Загрузка…</div></div>
-<div class="card account-section"><h3>📚 История заказов</h3><p class="muted">Завершённые и отменённые заказы.</p><div id="myOrderHistory" class="muted">Загрузка…</div></div>
-<div class="card account-section"><h3>💸 Кошелёк и вывод</h3><p class="muted" style="margin:8px 0">Комиссия SaidBid GOLD за вывод — 0%.</p><div class="fields"><input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30"><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды"></div><button class="btn" id="withdrawBtn">Запросить вывод</button><h3 style="margin:20px 0 10px">Заявки на вывод</h3><div id="myWithdrawals" class="muted">Загрузка…</div><h3 style="margin:20px 0 10px">История кошелька</h3><div id="myWalletHistory" class="muted">Загрузка…</div></div>
+<div class="account-tabs" role="tablist" aria-label="Разделы личного кабинета">
+<button type="button" class="active" data-account-tab="new">🆕 Новые заказы</button>
+<button type="button" data-account-tab="history">📚 История и отзывы</button>
+<button type="button" data-account-tab="wallet">💰 Кошелёк и вывод</button>
 </div>
+<div class="account-panel active" data-account-panel="new"><div class="card"><h3>🆕 Новые заказы</h3><p class="muted">Заявки, которые ещё проверяются или находятся в работе.</p><div id="myNewOrders" class="muted">Загрузка…</div></div></div>
+<div class="account-panel" data-account-panel="history"><div class="card"><h3>📚 История заказов и оценки</h3><p class="muted">После выполнения заказа здесь автоматически появится форма оценки магазина — выбери звёзды и напиши комментарий.</p><div id="myOrderHistory" class="muted">Загрузка…</div></div></div>
+<div class="account-panel" data-account-panel="wallet"><div class="card"><h3>💸 Кошелёк и вывод</h3><p class="muted" style="margin:8px 0">Комиссия SaidBid GOLD — 0%.</p><div class="fields"><input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30"><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды"></div><button class="btn" id="withdrawBtn">Запросить вывод</button><h3 style="margin:20px 0 10px">Заявки на вывод</h3><div id="myWithdrawals" class="muted">Загрузка…</div><h3 style="margin:20px 0 10px">История кошелька</h3><div id="myWalletHistory" class="muted">Загрузка…</div></div></div>
 <div class="row"><button class="btn ghost" id="logoutBtn">Выйти</button></div>
 <div id="myOrders" hidden></div>
 </div>
@@ -420,12 +423,14 @@ nav a::before{font-size:15px}
 <button type="button" data-admin-tab="cases">Кейсы</button>
 <button type="button" data-admin-tab="reviews">Отзывы</button>
 <button type="button" data-admin-tab="balance">Баланс</button>
+<button type="button" data-admin-tab="users">Покупатели</button>
 </div>
 <div class="admin-panel active" data-admin-panel="new"><div id="allOrders" class="muted">Загрузка заказов…</div></div>
 <div class="admin-panel" data-admin-panel="gold"><div id="allGoldOrders" class="muted">Загрузка заявок на голду…</div></div>
 <div class="admin-panel" data-admin-panel="withdrawals"><div id="allWithdrawals" class="muted">Загрузка выводов…</div></div>
 <div class="admin-panel" data-admin-panel="cases"><div id="allCaseClaims" class="muted">Загрузка открытых кейсов…</div></div>
 <div class="admin-panel" data-admin-panel="reviews"><div id="allReviews" class="muted">Загрузка отзывов…</div></div>
+<div class="admin-panel" data-admin-panel="users"><div class="card"><h3>👥 Покупатели сайта</h3><p class="muted" style="margin:6px 0 12px">Email зарегистрированных аккаунтов и текущий бонусный баланс.</p><div id="adminUsersList" class="admin-users-list muted">Загрузка покупателей…</div></div></div>
 <div class="admin-panel" data-admin-panel="balance">
 <div class="card"><h3>⚙️ Управление балансом</h3><div class="fields"><input id="walletUserId" type="email" placeholder="Email покупателя"><input id="walletChangeAmount" type="number" min="1" step="1" placeholder="Количество голды"><input id="walletChangeReason" placeholder="Причина операции"></div><div class="row"><button class="btn" id="walletAddBtn">+ Начислить</button><button class="btn ghost" id="walletRemoveBtn">− Списать</button></div></div>
 </div>
@@ -449,7 +454,7 @@ nav a::before{font-size:15px}
   
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,serverTimestamp,getDoc,runTransaction,limit} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,setDoc,serverTimestamp,getDoc,runTransaction,limit} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 if(!window.__saidbidFallbackActive){
 
@@ -480,6 +485,7 @@ let stopAllReviews=null;
 let stopMyCaseClaims=null;
 let stopAllCaseClaims=null;
 let stopPublicReviews=null;
+let stopAdminUsers=null;
 let myOrdersCache=[];
 let myReviewsByOrder={};
 let myCaseClaimsByOrder={};
@@ -839,7 +845,7 @@ actions=`<div class="admin-actions"><select data-order-status><option value="pen
 const review=myReviewsByOrder[id];
 let reviewHtml='';
 if(!admin&&o.status==='done'){
-reviewHtml=review?`<div class="review-box"><b>⭐ Твой отзыв</b><div class="review-stars-view">${'★'.repeat(Number(review.rating)||0)}${'☆'.repeat(5-(Number(review.rating)||0))}</div><p class="muted">${escapeHtml(review.comment||'Без комментария')}</p><small class="muted">${review.status==='approved'?'Опубликован':'Отправлен на проверку'}</small></div>`:`<div class="review-box"><b>⭐ Как тебе наш магазин?</b><p class="muted" style="margin:5px 0">Оцени покупку от 1 до 5 звёзд и оставь комментарий.</p><div class="review-stars"><label for="review-rating-${id}">Оценка:</label><select id="review-rating-${id}"><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div><textarea id="review-comment-${id}" maxlength="500" placeholder="Напиши, что понравилось или что можно улучшить..."></textarea><div class="row"><button class="btn" data-send-review="${id}">Отправить отзыв</button></div></div>`;
+reviewHtml=review?`<div class="review-box"><b>⭐ Твой отзыв</b><div class="review-stars-view">${'★'.repeat(Number(review.rating)||0)}${'☆'.repeat(5-(Number(review.rating)||0))}</div><p class="muted">${escapeHtml(review.comment||'Без комментария')}</p><small class="muted">${review.status==='approved'?'Опубликован':'Отправлен на проверку'}</small></div>`:`<div class="review-box"><b>⭐ Как тебе наш магазин?</b><p class="muted" style="margin:5px 0">Оцени покупку от 1 до 5 звёзд и оставь комментарий.</p><div class="review-stars"><label for="review-rating-${id}">Оценка:</label><select id="review-rating-${id}"><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div><textarea id="review-comment-${id}" maxlength="500" placeholder="Напиши, что понравилось или что можно улучшить..."></textarea><div class="row"><button class="btn" data-send-review="${id}">Отправить оценку</button></div></div>`;
 }
 return `<div class="order-card"><div class="order-head"><b>Заказ #${id.slice(0,8)}</b><span class="status ${statusClass(o.status)}">${statusLabel(o.status)}</span></div><div class="muted">${dateText(o.createdAt)} · ${fmt(Number(o.total)||0)} ₽</div>${admin?`<div style="margin-top:8px">Покупатель: ${escapeHtml(o.email||'—')}<br>Игровой ID: ${escapeHtml(o.playerId||'—')} ${o.nick?'· '+escapeHtml(o.nick):''}</div>`:''}<div style="margin-top:8px">${items||'Состав не указан'}</div>${o.bonusAwarded?'<div class="muted" style="margin-top:8px">🎁 Бонус программы зачислен</div>':''}${o.caseRewardReady?`<div class="muted" style="margin-top:6px">🎁 Приз кейса назначен: ${o.caseClaimed?'зачислен':o.caseClaimPending?'ожидает подтверждения':'ожидает открытия'}</div>`:''}${reviewHtml}${actions}</div>`;
 }
@@ -990,6 +996,22 @@ $('allGoldOrders').innerHTML=adminOrdersCache.filter(o=>Number(o.goldAmount)>0).
 $('allOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';
 console.error(err);
 });
+}
+
+function watchAdminUsers(){
+ if(stopAdminUsers)stopAdminUsers();
+ const usersQuery=query(collection(db,'users'),orderBy('lastSeen','desc'));
+ stopAdminUsers=onSnapshot(usersQuery,async snap=>{
+  const users=snap.docs.map(d=>({id:d.id,...d.data()}));
+  const host=$('adminUsersList');
+  if(!users.length){host.innerHTML='<p class="muted">Пока нет сохранённых профилей. Они появятся, когда покупатели войдут на сайт после обновления.</p>';return;}
+  host.innerHTML=users.map(u=>`<div class="admin-user-card"><b>${escapeHtml(u.email||'Email не указан')}</b><div class="muted">UID: ${escapeHtml(u.uid||u.id)}</div><div class="balance" id="admin-wallet-${u.id}">Баланс: загружается…</div></div>`).join('');
+  await Promise.all(users.map(async u=>{
+   const target=$('admin-wallet-'+u.id); if(!target)return;
+   try{const w=await getDoc(doc(db,'wallets',String(u.email||'').trim().toLowerCase()));const balance=w.exists()?Number(w.data().balance)||0:0;target.textContent='Баланс: '+fmt(balance)+' голды';}
+   catch(e){console.error('wallet read',e);target.textContent='Баланс недоступен';}
+  }));
+ },e=>{console.error(e);$('adminUsersList').textContent='Не удалось загрузить список покупателей. Проверь правила users.';});
 }
 
 // ВЫВОД БОНУСНОЙ ГОЛДЫ
@@ -1317,6 +1339,7 @@ const review=e.target.closest('[data-send-review]');if(review)submitReview(revie
 const spin=e.target.closest('[data-spin-case]');if(spin)spinCase(spin.dataset.spinCase,spin);
 const approve=e.target.closest('[data-approve-review]');if(approve)approveReview(approve.dataset.approveReview);
 const caseApprove=e.target.closest('[data-approve-case]');if(caseApprove)approveCaseClaim(caseApprove.dataset.approveCase);
+const accountTab=e.target.closest('[data-account-tab]');if(accountTab){document.querySelectorAll('[data-account-tab]').forEach(x=>x.classList.toggle('active',x===accountTab));document.querySelectorAll('[data-account-panel]').forEach(x=>x.classList.toggle('active',x.dataset.accountPanel===accountTab.dataset.accountTab));}
 const tab=e.target.closest('[data-admin-tab]');if(tab){document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('[data-admin-panel]').forEach(x=>x.classList.toggle('active',x.dataset.adminPanel===tab.dataset.adminTab));}
 });
 
@@ -1408,6 +1431,7 @@ $('userBox').hidden=!user||isAdmin;
 $('adminBox').hidden=!isAdmin;
 
 if(user){
+if(!isAdmin){setDoc(doc(db,'users',user.uid),{uid:user.uid,email:user.email||'',lastSeen:serverTimestamp()},{merge:true}).catch(e=>console.error('Не удалось сохранить профиль покупателя:',e));}
 $('userEmail').textContent=user.email||'Покупатель';
 $('userRole').textContent=isAdmin?'Главный администратор':'Покупатель SaidBid GOLD';
 
@@ -1422,11 +1446,13 @@ watchAdminOrders();
 watchAdminWithdrawals();
 watchAdminReviews();
 watchAdminCaseClaims();
+watchAdminUsers();
 }else{
 if(stopAllOrders){stopAllOrders();stopAllOrders=null;}
 if(stopAllWithdrawals){stopAllWithdrawals();stopAllWithdrawals=null;}
 if(stopAllReviews){stopAllReviews();stopAllReviews=null;}
 if(stopAllCaseClaims){stopAllCaseClaims();stopAllCaseClaims=null;}
+if(stopAdminUsers){stopAdminUsers();stopAdminUsers=null;}
 }
 }else{
 if(stopMyOrders){stopMyOrders();stopMyOrders=null;}
@@ -1439,6 +1465,7 @@ if(stopMyReviews){stopMyReviews();stopMyReviews=null;}
 if(stopAllReviews){stopAllReviews();stopAllReviews=null;}
 if(stopMyCaseClaims){stopMyCaseClaims();stopMyCaseClaims=null;}
 if(stopAllCaseClaims){stopAllCaseClaims();stopAllCaseClaims=null;}
+if(stopAdminUsers){stopAdminUsers();stopAdminUsers=null;}
 myOrdersCache=[];myReviewsByOrder={};myCaseClaimsByOrder={};renderCasesPage();
 
 $('myOrders').textContent='Войди в аккаунт, чтобы увидеть заказы.';
