@@ -196,6 +196,34 @@ nav a::before{font-size:15px}
 .stage{width:100%}
 .fields{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* CASES + ADMIN SECTIONS + REVIEWS */
+.admin-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 16px;position:sticky;top:78px;z-index:3;padding:10px;background:#11111af2;border:1px solid var(--line);border-radius:16px;backdrop-filter:blur(10px)}
+.admin-tabs button{border:1px solid var(--line);border-radius:11px;background:#0b0b12;color:var(--text);padding:10px 13px;font:800 13px Manrope;cursor:pointer}
+.admin-tabs button.active{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#17100a;border-color:transparent}
+.admin-panel{display:none}.admin-panel.active{display:block}
+.admin-panel>.card{margin-top:12px}
+.case-stage{position:relative;margin:28px 0 16px;padding-top:24px}
+.case-pointer{position:absolute;z-index:2;top:0;left:50%;transform:translateX(-50%);width:0;height:0;border-left:15px solid transparent;border-right:15px solid transparent;border-top:27px solid var(--gold);filter:drop-shadow(0 3px 8px #ffc53d88)}
+.case-reel-window{overflow:hidden;position:relative;margin:0;border:2px solid #ffc53d99;border-radius:15px;background:linear-gradient(180deg,#171421,#08080e);padding:15px 0;box-shadow:inset 0 0 24px #000b,0 0 25px #ffc53d20}
+.case-reel-track{display:flex;gap:9px;width:max-content;transform:translateX(0);transition:transform 5.4s cubic-bezier(.08,.72,.12,1);padding:0 12px}
+.case-reel-card{width:112px;height:100px;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:1px solid #514961;border-radius:12px;background:linear-gradient(145deg,#29243a,#11101a);font:800 23px Unbounded,sans-serif;color:#f4f1e8;box-shadow:inset 0 0 14px #ffffff08}
+.case-reel-card small{font:800 11px Manrope;color:#b9b3c8;letter-spacing:1px}
+.case-reel-card.win{border:2px solid var(--gold);background:linear-gradient(145deg,#554015,#21180a);color:var(--gold);box-shadow:0 0 25px #ffc53d55}
+.case-prize-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;margin:18px 0}
+.case-prize-chip{border:1px solid #ffc53d44;border-radius:12px;padding:12px 8px;text-align:center;background:#ffc53d0b;font:800 14px Unbounded;color:var(--gold)}
+.case-order-list{display:grid;gap:12px;margin-top:18px}
+.case-order-list .order-card{margin:0}
+.review-box{margin-top:14px;padding:14px;border:1px solid #ffc53d55;border-radius:14px;background:#ffc53d0a}
+.review-stars{display:flex;gap:6px;align-items:center;margin:10px 0}
+.review-stars select,.review-box select{background:#0b0b12;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:10px;font-weight:800}
+.review-box textarea{width:100%;min-height:84px;resize:vertical;background:#0c0c12;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px;font:600 14px Manrope}
+.review-card{padding:14px;border:1px solid var(--line);border-radius:14px;background:#101019;margin:10px 0}
+.review-stars-view{color:var(--gold);letter-spacing:3px;font-size:18px}
+.admin-order-prize{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px;color:var(--muted);font-size:13px}
+.admin-order-prize select{background:#0c0c12;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:9px}
+@media(max-width:720px){.admin-tabs{top:68px;gap:6px;padding:7px}.admin-tabs button{font-size:11px;padding:9px 10px}.case-reel-card{width:90px;height:88px;font-size:19px}.case-stage{margin-top:24px}}
+
 </style>
 </head>
 <body>
@@ -210,7 +238,7 @@ nav a::before{font-size:15px}
 <nav>
 <a href="#home">Главная</a>
 <a href="#gold">Голда</a>
-<a href="#case">Кейс</a>
+<a href="#case">Кейсы</a>
 <a href="#pass">Gold Pass</a>
 <a href="#how">Инфо</a>
 <a href="#contacts">Контакты</a>
@@ -253,9 +281,10 @@ nav a::before{font-size:15px}
 <div class="card"><h3>🔥 Больше голды</h3><p class="muted">К каждой покупке голды добавляется 25% бонуса. Например, 2 000 ₽ = 2 500 голды.</p></div>
 <div class="card"><h3>Удобный заказ</h3><p class="muted">Telegram, WhatsApp или MAX — как тебе проще.</p></div>
 <div class="card"><h3>Напрямую</h3><p class="muted">Заявку принимает владелец — SaidBid.</p></div>
-<div class="bonus-card"><h3>🎁 Бонусная программа</h3><div class="bonus-value">+10 голды</div><p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды. Дополнительно за выполненный заказ от 100 голды начисляется +5 голды из кейса. Бонусы появляются после подтверждения выполнения заказа.</p></div>
+<div class="bonus-card"><h3>🎁 Бонусная программа</h3><div class="bonus-value">+10 голды</div><p class="muted">За каждые 1 000 купленной голды начисляется 10 бонусной голды после выполнения заказа. За заказ от 100 голды также открывается кейс с заранее назначенным призом.</p></div>
 <div class="card"><h3>Комиссия рынка — 20%</h3><p class="muted">Комиссию маркетплейса 20% мы берём на себя — покупателю не нужно доплачивать её отдельно.</p></div>
 </div>
+<div class="card" style="margin-top:18px"><h3>⭐ Отзывы покупателей</h3><p class="muted" style="margin:6px 0 12px">Отзывы после выполненных заказов.</p><div id="publicReviews" class="muted">Загрузка отзывов…</div></div>
 </section>
 
 <section class="page" id="p-gold">
@@ -273,15 +302,16 @@ nav a::before{font-size:15px}
 
 
 <section class="page" id="p-case">
-<h2>🎄 Новогодний <span class="shine">кейс</span></h2>
+<h2>🎁 <span class="shine">Кейсы</span></h2>
 <div class="card case-card">
-<span class="kicker">FREE NEW YEAR CASE</span>
-<p class="muted">🎁 За выполненный заказ, в котором было не менее 100 голды, начисляется фиксированный бонус +5 голды. Никаких случайных ставок и доплаты.</p>
-<div class="case-box" id="caseBox" aria-hidden="true">🔒</div>
-<div class="case-reward" id="caseReward">+5 голды за выполненный заказ</div>
-<p class="case-note" id="caseStatus">Кейс появится в личном кабинете после того, как заказ получит статус «Выполнен».</p>
-<button class="btn" id="openCaseBtn">Перейти к моим заказам</button>
-<p class="case-note">Прокрутка — только анимация: награда всегда +5 голды. Она начисляется в кошелёк один раз после подтверждения заказа и доступна для вывода.</p>
+<span class="kicker">SAIDBID GOLD CASE</span>
+<p class="muted">Кейс открывается после выполнения заказа с покупкой от 100 голды. Приз заранее назначается администратором, а прокрутка показывает его только после остановки.</p>
+<div class="case-prize-grid"><div class="case-prize-chip">1 G</div><div class="case-prize-chip">5 G</div><div class="case-prize-chip">10 G</div><div class="case-prize-chip">15 G</div><div class="case-prize-chip">50 G</div><div class="case-prize-chip">70 G</div><div class="case-prize-chip">100 G</div></div>
+<div class="case-stage" id="caseStage" hidden><div class="case-pointer" aria-hidden="true"></div><div class="case-reel-window" id="caseReelWindow"><div class="case-reel-track" id="caseReelTrack"></div></div></div>
+<div class="case-reward" id="caseReward">Выбери доступный кейс ниже</div>
+<p class="case-note" id="caseStatus">После выполнения подходящего заказа кейс появится здесь.</p>
+<div id="myCases" class="case-order-list"><p class="muted">Войди в аккаунт, чтобы увидеть доступные кейсы.</p></div>
+<p class="case-note">Награда не попадает в кошелёк до открытия кейса. После прокрутки отправляется запрос на зачисление, а после подтверждения администратора голда появится в кошельке и станет доступна для вывода.</p>
 </div>
 </section>
 
@@ -366,25 +396,27 @@ nav a::before{font-size:15px}
 
 <div class="card" id="adminBox" style="margin-top:18px" hidden>
 <h3>🛡 Админ-панель SaidBid GOLD</h3>
-<p class="muted" style="margin:8px 0 16px">Заказы покупателей. Подтверждай оплату и меняй статус после проверки.</p>
+<p class="muted" style="margin:8px 0 16px">Разделы отдельно — больше не нужно листать всю страницу вниз.</p>
 <div class="grid" style="margin-bottom:18px">
 <div class="bonus-card"><small>Всего заказов</small><div class="bonus-value" id="statOrders">0</div></div>
 <div class="bonus-card"><small>Выполнено</small><div class="bonus-value" id="statDone">0</div></div>
 <div class="bonus-card"><small>Оборот выполненных</small><div class="bonus-value" id="statRevenue">0 ₽</div></div>
 </div>
-<div id="allOrders" class="muted">Загрузка заказов…</div>
-<div class="card" style="margin-top:20px"><h3>💸 Заявки на вывод</h3><div id="allWithdrawals">Загрузка...</div></div>
-<div class="card" style="margin-top:20px">
-<h3>⚙️ Управление балансом</h3>
-<div class="fields">
-<input id="walletUserId" type="email" placeholder="Email покупателя">
-<input id="walletChangeAmount" type="number" min="1" step="1" placeholder="Количество голды">
-<input id="walletChangeReason" placeholder="Причина операции">
+<div class="admin-tabs" role="tablist">
+<button type="button" class="active" data-admin-tab="new">Новые заявки</button>
+<button type="button" data-admin-tab="gold">Заказы на голду</button>
+<button type="button" data-admin-tab="withdrawals">Выводы</button>
+<button type="button" data-admin-tab="cases">Кейсы</button>
+<button type="button" data-admin-tab="reviews">Отзывы</button>
+<button type="button" data-admin-tab="balance">Баланс</button>
 </div>
-<div class="row">
-<button class="btn" id="walletAddBtn">+ Начислить</button>
-<button class="btn ghost" id="walletRemoveBtn">− Списать</button>
-</div>
+<div class="admin-panel active" data-admin-panel="new"><div id="allOrders" class="muted">Загрузка заказов…</div></div>
+<div class="admin-panel" data-admin-panel="gold"><div id="allGoldOrders" class="muted">Загрузка заявок на голду…</div></div>
+<div class="admin-panel" data-admin-panel="withdrawals"><div id="allWithdrawals" class="muted">Загрузка выводов…</div></div>
+<div class="admin-panel" data-admin-panel="cases"><div id="allCaseClaims" class="muted">Загрузка открытых кейсов…</div></div>
+<div class="admin-panel" data-admin-panel="reviews"><div id="allReviews" class="muted">Загрузка отзывов…</div></div>
+<div class="admin-panel" data-admin-panel="balance">
+<div class="card"><h3>⚙️ Управление балансом</h3><div class="fields"><input id="walletUserId" type="email" placeholder="Email покупателя"><input id="walletChangeAmount" type="number" min="1" step="1" placeholder="Количество голды"><input id="walletChangeReason" placeholder="Причина операции"></div><div class="row"><button class="btn" id="walletAddBtn">+ Начислить</button><button class="btn ghost" id="walletRemoveBtn">− Списать</button></div></div>
 </div>
 </div>
 </section>
@@ -425,6 +457,15 @@ let stopWallet=null;
 let stopMyWithdrawals=null;
 let stopMyHistory=null;
 let stopAllWithdrawals=null;
+let stopMyReviews=null;
+let stopAllReviews=null;
+let stopMyCaseClaims=null;
+let stopAllCaseClaims=null;
+let stopPublicReviews=null;
+let myOrdersCache=[];
+let myReviewsByOrder={};
+let myCaseClaimsByOrder={};
+let adminOrdersCache=[];
 
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toLocaleString('ru-RU');
@@ -477,7 +518,7 @@ navigator.clipboard.writeText(text).then(()=>toast('Скопировано'),fal
 }else fallback();
 }
 
-const goldForPayment=rubles=>Math.floor((Number(rubles)||0)*1.25);
+const goldForPayment=rubles=>Math.floor((Number(rubles)||0)*1.25);\nconst CASE_MIN_GOLD=100;
 const total=()=>cart.gold+Object.keys(P).reduce((sum,k)=>sum+(cart[k]||0)*P[k].price,0);
 
 function orderText(){
@@ -493,7 +534,7 @@ if($('nick').value.trim())lines.push('👤 Ник: '+$('nick').value.trim());
 lines.push('','🛒 МОЙ ЗАКАЗ:');
 
 if(cart.gold)lines.push('• Голда: '+fmt(goldForPayment(cart.gold))+' голды — '+fmt(cart.gold)+' ₽ (включая +25% бонус)');
-if(goldForPayment(cart.gold)>=100)lines.push('🎁 КЕЙС: после статуса «Выполнен» начислится +5 бонусной голды в кошелёк.');
+if(goldForPayment(cart.gold)>=CASE_MIN_GOLD)lines.push('🎁 КЕЙС: после выполнения заказа откроется кейс; приз будет показан после прокрутки.');
 
 for(const k in P){
 if(cart[k])lines.push('• '+P[k].name+' × '+cart[k]+' — '+fmt(cart[k]*P[k].price)+' ₽');
@@ -539,8 +580,9 @@ nick:$('nick').value.trim(),
 items:orderItems(),
 total:total(),
 goldAmount:cart.gold?goldForPayment(cart.gold):0,
-caseEligible:goldForPayment(cart.gold)>=100,
-caseRewardAwarded:false,
+caseEligible:goldForPayment(cart.gold)>=CASE_MIN_GOLD,
+caseRewardReady:false,
+caseClaimed:false,
 status:'pending',
 bonusAwarded:false,
 createdAt:serverTimestamp(),
@@ -736,103 +778,62 @@ return String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt
 function renderOrderCard(id,o,admin=false){
 const items=(o.items||[]).map(x=>`${escapeHtml(x.name)} × ${Number(x.quantity)||1} — ${fmt(Number(x.price)||0)} ₽`).join('<br>');
 let actions='';
-
 if(admin){
-actions=`<div class="admin-actions">
-<select id="status-${id}">
-<option value="pending" ${o.status==='pending'?'selected':''}>На проверке</option>
-<option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option>
-<option value="done" ${o.status==='done'?'selected':''}>Выполнен</option>
-<option value="cancelled" ${o.status==='cancelled'?'selected':''}>Отменён</option>
-</select>
-<button class="btn" data-save-status="${id}">Сохранить статус</button>
-</div>`;
+const prizeOptions=[1,5,10,15,50,70,100].map(v=>`<option value="${v}" ${Number(o.caseRewardAmount)===v?'selected':''}>${v} голды</option>`).join('');
+actions=`<div class="admin-actions"><select data-order-status><option value="pending" ${o.status==='pending'?'selected':''}>На проверке</option><option value="processing" ${o.status==='processing'?'selected':''}>В обработке</option><option value="done" ${o.status==='done'?'selected':''}>Выполнен</option><option value="cancelled" ${o.status==='cancelled'?'selected':''}>Отменён</option></select><button class="btn" data-save-status="${id}">Сохранить статус</button></div>${o.caseEligible?`<div class="admin-order-prize">🎁 Приз кейса для заказа: <select data-case-prize ${o.caseRewardReady?'disabled':''}><option value="">Выбери приз</option>${prizeOptions}</select>${o.caseClaimed?'<span>· уже зачислен</span>':o.caseRewardReady?'<span>· назначен</span>':''}</div>`:''}`;
+}
+const review=myReviewsByOrder[id];
+let reviewHtml='';
+if(!admin&&o.status==='done'){
+reviewHtml=review?`<div class="review-box"><b>⭐ Твой отзыв</b><div class="review-stars-view">${'★'.repeat(Number(review.rating)||0)}${'☆'.repeat(5-(Number(review.rating)||0))}</div><p class="muted">${escapeHtml(review.comment||'Без комментария')}</p><small class="muted">${review.status==='approved'?'Опубликован':'Отправлен на проверку'}</small></div>`:`<div class="review-box"><b>⭐ Как тебе наш магазин?</b><p class="muted" style="margin:5px 0">Оцени покупку от 1 до 5 звёзд и оставь комментарий.</p><div class="review-stars"><label for="review-rating-${id}">Оценка:</label><select id="review-rating-${id}"><option value="5">★★★★★ — 5</option><option value="4">★★★★☆ — 4</option><option value="3">★★★☆☆ — 3</option><option value="2">★★☆☆☆ — 2</option><option value="1">★☆☆☆☆ — 1</option></select></div><textarea id="review-comment-${id}" maxlength="500" placeholder="Напиши, что понравилось или что можно улучшить..."></textarea><div class="row"><button class="btn" data-send-review="${id}">Отправить отзыв</button></div></div>`;
+}
+return `<div class="order-card"><div class="order-head"><b>Заказ #${id.slice(0,8)}</b><span class="status ${statusClass(o.status)}">${statusLabel(o.status)}</span></div><div class="muted">${dateText(o.createdAt)} · ${fmt(Number(o.total)||0)} ₽</div>${admin?`<div style="margin-top:8px">Покупатель: ${escapeHtml(o.email||'—')}<br>Игровой ID: ${escapeHtml(o.playerId||'—')} ${o.nick?'· '+escapeHtml(o.nick):''}</div>`:''}<div style="margin-top:8px">${items||'Состав не указан'}</div>${o.bonusAwarded?'<div class="muted" style="margin-top:8px">🎁 Бонус программы зачислен</div>':''}${o.caseRewardReady?`<div class="muted" style="margin-top:6px">🎁 Приз кейса назначен: ${o.caseClaimed?'зачислен':o.caseClaimPending?'ожидает подтверждения':'ожидает открытия'}</div>`:''}${reviewHtml}${actions}</div>`;
 }
 
-return `<div class="order-card">
-<div class="order-head"><b>Заказ #${id.slice(0,8)}</b><span class="status ${statusClass(o.status)}">${statusLabel(o.status)}</span></div>
-<div class="muted">${dateText(o.createdAt)} · ${fmt(Number(o.total)||0)} ₽</div>
-${admin?`<div style="margin-top:8px">Покупатель: ${escapeHtml(o.email||'—')}<br>Игровой ID: ${escapeHtml(o.playerId||'—')} ${o.nick?'· '+escapeHtml(o.nick):''}</div>`:''}
-<div style="margin-top:8px">${items||'Состав не указан'}</div>
-<div class="muted" style="margin-top:8px">${o.bonusAwarded?'🎁 Бонус зачислен':''}${o.caseRewardAwarded?' · +5 голды за кейс зачислено в кошелёк':''}</div>
-${!admin&&o.status==='done'&&o.caseRewardAwarded?`<div class="case-order"><b>🎁 Подарочный кейс готов</b><p class="muted" style="margin:6px 0">Награда +5 голды уже зачислена в кошелёк. Прокрутка показывает получение подарка.</p><button class="btn" data-open-case="${id}">Открыть кейс</button><div id="case-reel-${id}"></div></div>`:''}
-${actions}
-</div>`;
-}
-
-async function changeOrderStatus(orderId,newStatus){
-if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
-toast('Нет доступа');
-return;
-}
-
+async function changeOrderStatus(orderId,newStatus,selectedPrize=0){
+if(!currentUser||currentUser.email?.toLowerCase()!==ADMIN_EMAIL.toLowerCase())return toast('Нет доступа');
 try{
 const ref=doc(db,'orders',orderId);
-
 await runTransaction(db,async tx=>{
 const snap=await tx.get(ref);
 if(!snap.exists())throw new Error('Заказ не найден');
-
 const old=snap.data();
 const updates={status:newStatus,updatedAt:serverTimestamp()};
-
+if(newStatus==='done'&&old.caseEligible&&!old.caseRewardReady){
+if(![1,5,10,15,50,70,100].includes(selectedPrize))throw new Error('Выбери приз кейса перед завершением заказа');
+updates.caseRewardAmount=selectedPrize;
+updates.caseRewardReady=true;
+updates.caseClaimed=false;
+updates.caseClaimPending=false;
+updates.caseRewardAt=serverTimestamp();
+}
 if(newStatus==='done'&&old.status!=='done'){
 const regularBonus=old.bonusAwarded?0:Math.floor((Number(old.goldAmount)||0)/1000)*10;
-const caseBonus=old.caseEligible&& !old.caseRewardAwarded ? 5 : 0;
-const totalBonus=regularBonus+caseBonus;
 const walletEmail=String(old.email||'').trim().toLowerCase();
-
-if(totalBonus>0){
-  const walletRef=doc(db,'wallets',walletEmail);
-  const walletSnap=await tx.get(walletRef);
-  const current=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
-  tx.set(walletRef,{
-    uid:old.uid,
-    email:walletEmail,
-    balance:current+totalBonus,
-    updatedAt:serverTimestamp()
-  },{merge:true});
-
-  const historyRef=doc(collection(db,'walletHistory'));
-  const reasonParts=[];
-  if(regularBonus>0)reasonParts.push('бонус программы');
-  if(caseBonus>0)reasonParts.push('подарочный кейс +5');
-  tx.set(historyRef,{
-    uid:old.uid,
-    email:walletEmail,
-    amount:totalBonus,
-    reason:'За выполненный заказ #'+orderId.slice(0,8)+': '+reasonParts.join(', '),
-    createdAt:serverTimestamp()
-  });
+if(regularBonus>0){
+const walletRef=doc(db,'wallets',walletEmail);
+const walletSnap=await tx.get(walletRef);
+const balance=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
+tx.set(walletRef,{uid:old.uid,email:walletEmail,balance:balance+regularBonus,updatedAt:serverTimestamp()},{merge:true});
+const historyRef=doc(collection(db,'walletHistory'));
+tx.set(historyRef,{uid:old.uid,email:walletEmail,amount:regularBonus,reason:'Бонус программы за выполненный заказ #'+orderId.slice(0,8),createdAt:serverTimestamp()});
 }
-
-if(!old.bonusAwarded){
-  updates.bonusAwarded=true;
-  updates.bonusAmount=regularBonus;
+if(!old.bonusAwarded){updates.bonusAwarded=true;updates.bonusAmount=regularBonus;}
 }
-if(old.caseEligible&&!old.caseRewardAwarded){
-  updates.caseRewardAwarded=true;
-  updates.caseRewardAmount=5;
-  updates.caseRewardAt=serverTimestamp();
-}
-}
-
 tx.update(ref,updates);
 });
-
 toast('Статус заказа обновлён');
-}catch(e){
-console.error(e);
-toast('Не удалось обновить заказ: '+(e.message||'ошибка'));
-}
+}catch(e){console.error(e);toast('Не удалось обновить заказ: '+(e.message||'ошибка'));}
 }
 
 document.addEventListener('click',e=>{
 const button=e.target.closest('[data-save-status]');
 if(!button)return;
 const id=button.dataset.saveStatus;
-const select=$('status-'+id);
-if(select)changeOrderStatus(id,select.value);
+const card=button.closest('.order-card');
+const select=card?.querySelector('[data-order-status]');
+const prize=Number(card?.querySelector('[data-case-prize]')?.value||0);
+if(select)changeOrderStatus(id,select.value,prize);
 });
 
 function watchUserData(user){
@@ -842,8 +843,9 @@ const ordersQuery=query(collection(db,'orders'),where('uid','==',user.uid),order
 
 stopMyOrders=onSnapshot(ordersQuery,snap=>{
 const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
-const rows=docs.map(d=>renderOrderCard(d.id,d.data()));
-$('myOrders').innerHTML=rows.join('')||'<p class="muted">Заказов пока нет. Оформи первую покупку!</p>';
+myOrdersCache=docs.map(d=>({id:d.id,...d.data()}));
+$('myOrders').innerHTML=myOrdersCache.map(o=>renderOrderCard(o.id,o)).join('')||'<p class="muted">Заказов пока нет. Оформи первую покупку!</p>';
+renderCasesPage();
 },err=>{
 $('myOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';
 console.error(err);
@@ -855,6 +857,47 @@ stopWallet=onSnapshot(doc(db,'wallets',emailKey(user)),snap=>{
 const balance=snap.exists()?Number(snap.data().balance)||0:0;
 $('bonusBalance').textContent=fmt(balance);
 },err=>console.error(err));
+}
+
+
+function watchMyReviews(user){
+if(stopMyReviews)stopMyReviews();
+const q=query(collection(db,'reviews'),where('uid','==',user.uid));
+stopMyReviews=onSnapshot(q,snap=>{
+myReviewsByOrder={};snap.docs.forEach(d=>{const x=d.data();myReviewsByOrder[x.orderId||d.id]=x;});
+$('myOrders').innerHTML=myOrdersCache.map(o=>renderOrderCard(o.id,o)).join('')||'<p class="muted">Заказов пока нет.</p>';
+},e=>{console.error(e);});
+}
+function watchMyCaseClaims(user){
+if(stopMyCaseClaims)stopMyCaseClaims();
+const q=query(collection(db,'caseClaims'),where('uid','==',user.uid));
+stopMyCaseClaims=onSnapshot(q,snap=>{
+myCaseClaimsByOrder={};snap.docs.forEach(d=>myCaseClaimsByOrder[d.id]=d.data());
+renderCasesPage();
+},e=>{console.error(e);$('myCases').textContent='Не удалось загрузить кейсы. Проверь правила Firestore.';});
+}
+function renderCasesPage(){
+const host=$('myCases');if(!host)return;
+if(!currentUser){host.innerHTML='<p class="muted">Войди в аккаунт, чтобы увидеть доступные кейсы.</p>';return;}
+const available=myOrdersCache.filter(o=>o.status==='done'&&o.caseEligible&&o.caseRewardReady&&Number(o.caseRewardAmount)>0);
+if(!available.length){host.innerHTML='<p class="muted">Пока нет доступных кейсов. Кейс появится после выполнения заказа от 100 голды.</p>';return;}
+host.innerHTML=available.map(o=>{
+const claim=myCaseClaimsByOrder[o.id];
+let status='';let action='';
+if(claim?.status==='done')status='<span class="status done">Приз зачислен в кошелёк</span>';
+else if(claim?.status==='pending')status='<span class="status">Ожидает зачисления администратором</span>';
+else if(o.caseClaimed)status='<span class="status done">Кейс уже открыт</span>';
+else {status='<span class="status process">Кейс доступен</span>';action=`<button class="btn" data-spin-case="${o.id}">🎁 Открыть кейс</button>`;}
+return `<div class="order-card"><div class="order-head"><b>Кейс за заказ #${o.id.slice(0,8)}</b>${status}</div><p class="muted">Заказ выполнен · ${dateText(o.updatedAt||o.createdAt)}</p>${action}</div>`;
+}).join('');
+}
+function watchPublicReviews(){
+if(stopPublicReviews)stopPublicReviews();
+const q=query(collection(db,'reviews'),where('status','==','approved'));
+stopPublicReviews=onSnapshot(q,snap=>{
+const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0)).slice(0,12);
+$('publicReviews').innerHTML=docs.map(d=>{const r=d.data();return `<div class="review-card"><div class="review-stars-view">${'★'.repeat(Number(r.rating)||0)}${'☆'.repeat(5-(Number(r.rating)||0))}</div><p>${escapeHtml(r.comment||'Без комментария')}</p><small class="muted">${escapeHtml((r.email||'Покупатель').split('@')[0])}</small></div>`;}).join('')||'<p class="muted">Пока нет опубликованных отзывов.</p>';
+},e=>{console.error(e);$('publicReviews').textContent='Отзывы временно недоступны.';});
 }
 
 function watchAdminOrders(){
@@ -878,7 +921,9 @@ revenue+=Number(o.total)||0;
 $('statOrders').textContent=docs.length;
 $('statDone').textContent=done;
 $('statRevenue').textContent=fmt(revenue)+' ₽';
-$('allOrders').innerHTML=docs.map(d=>renderOrderCard(d.id,d.data(),true)).join('')||'<p class="muted">Заказов пока нет.</p>';
+adminOrdersCache=docs.map(d=>({id:d.id,...d.data()}));
+$('allOrders').innerHTML=adminOrdersCache.filter(o=>o.status==='pending'||o.status==='processing').map(o=>renderOrderCard(o.id,o,true)).join('')||'<p class="muted">Новых заявок нет.</p>';
+$('allGoldOrders').innerHTML=adminOrdersCache.filter(o=>Number(o.goldAmount)>0).map(o=>renderOrderCard(o.id,o,true)).join('')||'<p class="muted">Заявок на голду пока нет.</p>';
 },err=>{
 $('allOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';
 console.error(err);
@@ -994,6 +1039,90 @@ $('allWithdrawals').innerHTML=docs.map(d=>renderWithdrawal(d.id,d.data(),true)).
 console.error(e);
 $('allWithdrawals').textContent='Ошибка загрузки заявок.';
 });
+}
+
+
+function watchAdminReviews(){
+if(stopAllReviews)stopAllReviews();
+const q=query(collection(db,'reviews'));
+stopAllReviews=onSnapshot(q,snap=>{
+const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
+$('allReviews').innerHTML=docs.map(d=>{const r=d.data();return `<div class="order-card"><div class="order-head"><b>${escapeHtml(r.email||'Покупатель')}</b><span class="status ${r.status==='approved'?'done':''}">${r.status==='approved'?'Опубликован':'На проверке'}</span></div><div class="review-stars-view">${'★'.repeat(Number(r.rating)||0)}${'☆'.repeat(5-(Number(r.rating)||0))}</div><p>${escapeHtml(r.comment||'Без комментария')}</p><small class="muted">Заказ #${escapeHtml(String(r.orderId||d.id).slice(0,8))}</small>${r.status!=='approved'?`<div class="admin-actions"><button class="btn" data-approve-review="${d.id}">Опубликовать отзыв</button></div>`:''}</div>`;}).join('')||'<p class="muted">Отзывов пока нет.</p>';
+},e=>{console.error(e);$('allReviews').textContent='Ошибка загрузки отзывов.';});
+}
+async function approveReview(id){
+if(emailKey(currentUser)!==ADMIN_EMAIL.toLowerCase())return toast('Нет доступа');
+try{await updateDoc(doc(db,'reviews',id),{status:'approved',approvedAt:serverTimestamp(),approvedBy:currentUser.email});toast('Отзыв опубликован');}catch(e){console.error(e);toast('Не удалось опубликовать отзыв: '+e.message);}
+}
+function watchAdminCaseClaims(){
+if(stopAllCaseClaims)stopAllCaseClaims();
+const q=query(collection(db,'caseClaims'));
+stopAllCaseClaims=onSnapshot(q,snap=>{
+const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
+$('allCaseClaims').innerHTML=docs.map(d=>{const c=d.data();return `<div class="order-card"><div class="order-head"><b>Кейс #${d.id.slice(0,8)}</b><span class="status ${c.status==='done'?'done':''}">${c.status==='done'?'Зачислено':'Ожидает зачисления'}</span></div><p class="muted">${escapeHtml(c.email||'Покупатель')} · игровой ID: ${escapeHtml(c.playerId||'—')}</p><p><b>${fmt(c.amount)} голды</b></p>${c.status==='pending'?`<div class="admin-actions"><button class="btn" data-approve-case="${d.id}">Зачислить в кошелёк</button></div>`:''}</div>`;}).join('')||'<p class="muted">Открытых кейсов пока нет.</p>';
+},e=>{console.error(e);$('allCaseClaims').textContent='Ошибка загрузки кейсов.';});
+}
+async function approveCaseClaim(orderId){
+if(emailKey(currentUser)!==ADMIN_EMAIL.toLowerCase())return toast('Нет доступа');
+try{
+await runTransaction(db,async tx=>{
+const claimRef=doc(db,'caseClaims',orderId);const orderRef=doc(db,'orders',orderId);
+const claimSnap=await tx.get(claimRef);const orderSnap=await tx.get(orderRef);
+if(!claimSnap.exists()||!orderSnap.exists())throw new Error('Кейс или заказ не найден');
+const c=claimSnap.data(),o=orderSnap.data();
+if(c.status!=='pending'||o.status!=='done'||o.caseClaimed)throw new Error('Кейс уже обработан или заказ не подходит');
+const amount=Number(o.caseRewardAmount)||0;
+if(![1,5,10,15,50,70,100].includes(amount)||amount!==Number(c.amount))throw new Error('Награда не совпадает с заказом');
+const email=String(o.email||'').trim().toLowerCase();const walletRef=doc(db,'wallets',email);const walletSnap=await tx.get(walletRef);const balance=walletSnap.exists()?Number(walletSnap.data().balance)||0:0;
+tx.set(walletRef,{uid:o.uid,email,balance:balance+amount,updatedAt:serverTimestamp()},{merge:true});
+const historyRef=doc(collection(db,'walletHistory'));tx.set(historyRef,{uid:o.uid,email,amount,reason:'Награда за открытый кейс по заказу #'+orderId.slice(0,8),createdAt:serverTimestamp()});
+tx.update(claimRef,{status:'done',approvedAt:serverTimestamp(),approvedBy:currentUser.email});
+tx.update(orderRef,{caseClaimed:true,caseClaimedAt:serverTimestamp(),caseClaimPending:false,updatedAt:serverTimestamp()});
+});toast('Награда зачислена в кошелёк');
+}catch(e){console.error(e);toast('Не удалось зачислить награду: '+e.message);}
+}
+async function submitReview(orderId){
+if(!currentUser)return toast('Войди в аккаунт');
+const rating=Number($('review-rating-'+orderId)?.value||5);const comment=$('review-comment-'+orderId)?.value.trim()||'';
+if(!Number.isInteger(rating)||rating<1||rating>5)return toast('Выбери оценку от 1 до 5');
+if(comment.length<3)return toast('Добавь короткий комментарий');
+try{
+await runTransaction(db,async tx=>{
+const orderRef=doc(db,'orders',orderId);const reviewRef=doc(db,'reviews',orderId);
+const orderSnap=await tx.get(orderRef);const reviewSnap=await tx.get(reviewRef);
+if(!orderSnap.exists()||orderSnap.data().uid!==currentUser.uid||orderSnap.data().status!=='done')throw new Error('Отзыв доступен только после выполненного заказа');
+if(reviewSnap.exists())throw new Error('Отзыв по этому заказу уже отправлен');
+tx.set(reviewRef,{uid:currentUser.uid,email:currentUser.email||'',orderId,rating,comment:comment.slice(0,500),status:'pending',createdAt:serverTimestamp()});
+});toast('Спасибо! Отзыв отправлен на проверку');
+}catch(e){console.error(e);toast('Не удалось отправить отзыв: '+e.message);}
+}
+async function spinCase(orderId,button){
+const order=myOrdersCache.find(o=>o.id===orderId);if(!order||!order.caseRewardReady||order.status!=='done')return toast('Этот кейс пока недоступен');
+if(myCaseClaimsByOrder[orderId])return toast('Кейс уже прокручен');
+const amount=Number(order.caseRewardAmount);if(![1,5,10,15,50,70,100].includes(amount))return toast('Награда ещё не назначена администратором');
+button.disabled=true;button.textContent='Прокрутка…';
+const stage=$('caseStage'),track=$('caseReelTrack'),win=$('caseReward');stage.hidden=false;win.textContent='Кейс открывается…';
+const values=[1,10,5,15,50,1,70,10,5,100,15,1,50,10,70,5,15,1,100,10,50,5,70,15,1,10,5,50,70,100,15,1,10,5];
+const winIndex=29;values[winIndex]=amount;
+track.innerHTML=values.map((v,i)=>`<div class="case-reel-card ${i===winIndex?'win':''}"><span>${v}</span><small>GOLD</small></div>`).join('');
+track.style.transition='none';track.style.transform='translateX(0px)';
+requestAnimationFrame(()=>requestAnimationFrame(()=>{
+const card=track.children[winIndex];const stop=card.offsetLeft+card.offsetWidth/2-$('caseReelWindow').clientWidth/2;
+track.style.transition='transform 5.4s cubic-bezier(.08,.72,.12,1)';track.style.transform=`translateX(${-stop}px)`;
+}));
+window.setTimeout(async()=>{
+try{
+await runTransaction(db,async tx=>{
+const orderRef=doc(db,'orders',orderId);const claimRef=doc(db,'caseClaims',orderId);
+const orderSnap=await tx.get(orderRef);const claimSnap=await tx.get(claimRef);
+if(!orderSnap.exists())throw new Error('Заказ не найден');const o=orderSnap.data();
+if(o.uid!==currentUser.uid||o.status!=='done'||!o.caseRewardReady||o.caseClaimed||Number(o.caseRewardAmount)!==amount)throw new Error('Кейс уже использован или недоступен');
+if(claimSnap.exists())throw new Error('Запрос на этот кейс уже создан');
+tx.set(claimRef,{uid:currentUser.uid,email:currentUser.email||'',orderId,playerId:o.playerId||'',amount,status:'pending',createdAt:serverTimestamp()});
+});
+myCaseClaimsByOrder[orderId]={status:'pending',amount};win.textContent='🎉 '+fmt(amount)+' ГОЛДЫ';$('caseStatus').textContent='Прокрутка завершена! Запрос на зачисление отправлен администратору.';button.textContent='Кейс прокручен';renderCasesPage();
+}catch(e){console.error(e);win.textContent='Не удалось открыть кейс';button.disabled=false;button.textContent='Повторить';toast('Ошибка: '+e.message);}
+},5500);
 }
 
 async function completeWithdrawal(id){
@@ -1126,6 +1255,14 @@ async function changeWalletBalance(direction){
     toast('Ошибка: '+(e.message||e.code));
   }
 }
+document.addEventListener('click',e=>{
+const review=e.target.closest('[data-send-review]');if(review)submitReview(review.dataset.sendReview);
+const spin=e.target.closest('[data-spin-case]');if(spin)spinCase(spin.dataset.spinCase,spin);
+const approve=e.target.closest('[data-approve-review]');if(approve)approveReview(approve.dataset.approveReview);
+const caseApprove=e.target.closest('[data-approve-case]');if(caseApprove)approveCaseClaim(caseApprove.dataset.approveCase);
+const tab=e.target.closest('[data-admin-tab]');if(tab){document.querySelectorAll('[data-admin-tab]').forEach(x=>x.classList.toggle('active',x===tab));document.querySelectorAll('[data-admin-panel]').forEach(x=>x.classList.toggle('active',x.dataset.adminPanel===tab.dataset.adminTab));}
+});
+
 $('withdrawBtn').addEventListener('click',requestWithdrawal);
 $('walletAddBtn').addEventListener('click',()=>changeWalletBalance(1));
 $('walletRemoveBtn').addEventListener('click',()=>changeWalletBalance(-1));
@@ -1205,10 +1342,9 @@ toast('Не удалось выйти: '+e.message);
 onAuthStateChanged(auth,user=>{
 currentUser=user;
 
-$('authBox').hidden=!!user;
-$('userBox').hidden=!user;
-
 const isAdmin=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+$('authBox').hidden=!!user;
+$('userBox').hidden=!user||isAdmin;
 $('adminBox').hidden=!isAdmin;
 
 if(user){
@@ -1218,13 +1354,19 @@ $('userRole').textContent=isAdmin?'Главный администратор':'�
 watchUserData(user);
 watchMyWithdrawals(user);
 watchMyWalletHistory(user);
+watchMyReviews(user);
+watchMyCaseClaims(user);
 
 if(isAdmin){
 watchAdminOrders();
 watchAdminWithdrawals();
+watchAdminReviews();
+watchAdminCaseClaims();
 }else{
 if(stopAllOrders){stopAllOrders();stopAllOrders=null;}
 if(stopAllWithdrawals){stopAllWithdrawals();stopAllWithdrawals=null;}
+if(stopAllReviews){stopAllReviews();stopAllReviews=null;}
+if(stopAllCaseClaims){stopAllCaseClaims();stopAllCaseClaims=null;}
 }
 }else{
 if(stopMyOrders){stopMyOrders();stopMyOrders=null;}
@@ -1233,37 +1375,19 @@ if(stopAllOrders){stopAllOrders();stopAllOrders=null;}
 if(stopMyWithdrawals){stopMyWithdrawals();stopMyWithdrawals=null;}
 if(stopMyHistory){stopMyHistory();stopMyHistory=null;}
 if(stopAllWithdrawals){stopAllWithdrawals();stopAllWithdrawals=null;}
+if(stopMyReviews){stopMyReviews();stopMyReviews=null;}
+if(stopAllReviews){stopAllReviews();stopAllReviews=null;}
+if(stopMyCaseClaims){stopMyCaseClaims();stopMyCaseClaims=null;}
+if(stopAllCaseClaims){stopAllCaseClaims();stopAllCaseClaims=null;}
+myOrdersCache=[];myReviewsByOrder={};myCaseClaimsByOrder={};renderCasesPage();
 
 $('myOrders').textContent='Войди в аккаунт, чтобы увидеть заказы.';
 }
 });
 
 
-// На странице кейса переход в личный кабинет: открыть его можно только у выполненного заказа.
-$('openCaseBtn').addEventListener('click',()=>{location.hash='#account';});
-
-// Анимация кейса. Награда заранее фиксирована: +5 голды, повторное нажатие не начисляет бонус.
-document.addEventListener('click',e=>{
-  const button=e.target.closest('[data-open-case]');
-  if(!button)return;
-  const orderId=button.dataset.openCase;
-  const target=$('case-reel-'+orderId);
-  if(!target||button.disabled)return;
-  button.disabled=true;
-  button.textContent='Кейс открывается…';
-  const cards=['1','10','50','15','70','100','5','1','10','50','15','70','100'];
-  target.innerHTML='<div class="case-reel-window"><div class="case-reel-track" style="animation:none">'+cards.map((v,i)=>'<div class="case-reel-card '+(i===6?'win':'')+'">'+v+' <small>G</small></div>').join('')+'</div></div>';
-  const reelWindow=target.querySelector('.case-reel-window');
-  const track=target.querySelector('.case-reel-track');
-  const winningCard=track.querySelector('.case-reel-card.win');
-  const stopDistance=winningCard.offsetLeft+winningCard.offsetWidth/2-reelWindow.clientWidth/2;
-  track.style.setProperty('--case-stop-x',(-stopDistance)+'px');
-  requestAnimationFrame(()=>{track.style.animation='caseReelMove 2.6s cubic-bezier(.08,.72,.12,1) forwards';});
-  window.setTimeout(()=>{
-    target.innerHTML='<div class="case-reel-result">🎉 +5 ГОЛДЫ ЗАЧИСЛЕНО!</div><p class="muted">Награда за этот заказ уже находится в твоём кошельке и доступна для вывода.</p>';
-    button.textContent='Кейс открыт';
-  },2700);
-});
+watchPublicReviews();
+renderCasesPage();
 // НАВИГАЦИЯ ПО СТРАНИЦАМ — ИСПРАВЛЕННАЯ ФУНКЦИЯ
 
 function route(){
@@ -1322,17 +1446,17 @@ window.setTimeout(function(){
   function toast(t){$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('on'),2600);}
   function total(){return cart.gold+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0)*prices[k],0);}
   function gold(){const n=Number($('amount').value);return Number.isSafeInteger(n)&&n>=500&&n<=1000000?n:0;}
-  function orderText(){let a=['🔥 НОВЫЙ ЗАКАЗ — SAIDBID GOLD','🎮 Standoff 2','🆔 ID: '+($('pid').value.trim()||'(впиши ID)'),''];if($('nick').value.trim())a.push('👤 Ник: '+$('nick').value.trim());if(cart.gold)a.push('• Голда: '+fmt(Math.floor(cart.gold*1.25))+' голды — '+fmt(cart.gold)+' ₽');Object.keys(prices).forEach(k=>{if(cart[k])a.push('• '+names[k]+' × '+cart[k]+' — '+fmt(cart[k]*prices[k])+' ₽');});if(Math.floor(cart.gold*1.25)>=100)a.push('🎁 КЕЙС: после статуса «Выполнен» начислится +5 бонусной голды в кошелёк.');a.push('','ИТОГО: '+fmt(total())+' ₽','Комиссию рынка 20% берёт на себя SaidBid GOLD.');return a.join('\n');}
+  function orderText(){let a=['🔥 НОВЫЙ ЗАКАЗ — SAIDBID GOLD','🎮 Standoff 2','🆔 ID: '+($('pid').value.trim()||'(впиши ID)'),''];if($('nick').value.trim())a.push('👤 Ник: '+$('nick').value.trim());if(cart.gold)a.push('• Голда: '+fmt(Math.floor(cart.gold*1.25))+' голды — '+fmt(cart.gold)+' ₽');Object.keys(prices).forEach(k=>{if(cart[k])a.push('• '+names[k]+' × '+cart[k]+' — '+fmt(cart[k]*prices[k])+' ₽');});if(Math.floor(cart.gold*1.25)>=100)a.push('🎁 КЕЙС: после выполнения заказа откроется кейс с призом.');a.push('','ИТОГО: '+fmt(total())+' ₽','Комиссию рынка 20% берёт на себя SaidBid GOLD.');return a.join('\n');}
   function render(){try{localStorage.setItem('saidbid-so2-cart-newyear-v2',JSON.stringify(cart));}catch(e){};$('count').textContent=(cart.gold?1:0)+Object.keys(prices).reduce((a,k)=>a+(cart[k]||0),0);$('empty').hidden=total()>0;$('full').hidden=!total();let h='';if(cart.gold)h+='<div class="item"><b>Голда: '+fmt(Math.floor(cart.gold*1.25))+' (+25%)</b><div class="qty"><span>'+fmt(cart.gold)+' ₽</span><button data-k="gold" data-d="0">×</button></div></div>';Object.keys(prices).forEach(k=>{if(cart[k])h+='<div class="item"><b>'+names[k]+'</b><div class="qty"><button data-k="'+k+'" data-d="-1">−</button><span>'+cart[k]+'</span><button data-k="'+k+'" data-d="1">+</button><span>'+fmt(cart[k]*prices[k])+' ₽</span></div></div>';});$('items').innerHTML=h;$('total').textContent='Итого: '+fmt(total())+' ₽';$('bar').hidden=!total()||location.hash==='#cart';$('bar').textContent='🛒 Оформить · '+fmt(total())+' ₽';refreshGift();links();}
   function links(){const text=encodeURIComponent(orderText());$('tg').href='https://t.me/Saidbid?text='+text;$('wa').href='https://wa.me/79897836688?text='+text;}
-  function refreshGift(){$('openCaseBtn').disabled=false;$('caseStatus').textContent='Кейс появится в личном кабинете после того, как заказ получит статус «Выполнен».';$('caseReward').textContent='+5 голды за выполненный заказ';$('caseBox').textContent='🔒';}
+  function refreshGift(){const status=$('caseStatus');if(status)status.textContent='Кейс появится после выполнения подходящего заказа.';}
   function route(){const map={home:'p-home',gold:'p-gold',case:'p-case',pass:'p-pass',how:'p-how',contacts:'p-contacts',cart:'p-cart',account:'p-account'};const hash=(location.hash||'#home').slice(1);const id=map[hash]||'p-home';document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id===id));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+hash));$('bar').hidden=!total()||hash==='cart';window.scrollTo(0,0);}
   document.addEventListener('click',e=>{const a=e.target.closest('[data-add]');if(a&&prices[a.dataset.add]){cart[a.dataset.add]++;render();toast(names[a.dataset.add]+' добавлен');}const q=e.target.closest('[data-k]');if(q&&q.dataset.k in cart){const k=q.dataset.k;cart[k]=q.dataset.d==='0'?0:Math.max(0,cart[k]+Number(q.dataset.d));render();}const c=e.target.closest('[data-copy]');if(c){const t=c.dataset.copy;if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>toast('Скопировано')).catch(()=>toast(t));else toast(t);}});
   $('amount').addEventListener('input',calc);$('range').addEventListener('input',()=>{$('amount').value=$('range').value;calc();});
   function calc(){const n=gold();$('sum').textContent=n?fmt(Math.floor(n*1.25))+' голды · '+fmt(n)+' ₽ к оплате':'—';$('err').textContent=n?'Бонус +25% включён':'Введи сумму от 500 до 1 000 000 ₽';$('addGold').disabled=!n;if(n&&n<=10000)$('range').value=n;}
   [500,1000,2000,3000,5000].forEach(n=>{const b=document.createElement('button');b.type='button';b.textContent=fmt(n);b.onclick=()=>{$('amount').value=n;calc();};$('chips').append(b);});
   $('addGold').addEventListener('click',()=>{const n=gold();if(!n)return;cart.gold+=n;render();toast(fmt(Math.floor(n*1.25))+' голды добавлено');});
-  $('openCaseBtn').addEventListener('click',()=>{location.hash='#account';});
+  
   $('max').addEventListener('click',()=>{if(!$('pid').value.trim()){toast('Сначала впиши игровой ID');$('pid').focus();return;}const t=orderText();if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).catch(()=>{});window.open('https://max.ru/','_blank');toast('Заявка скопирована. Вставь её в MAX.');});
   function send(e){e.preventDefault();if(!$('pid').value.trim()){toast('Сначала впиши игровой ID');$('pid').focus();return;}const url=e.currentTarget.id==='tg'?'https://t.me/Saidbid?text=':'https://wa.me/79897836688?text=';const w=window.open(url+encodeURIComponent(orderText()),'_blank');if(!w)location.href=url+encodeURIComponent(orderText());}
   $('tg').addEventListener('click',send);$('wa').addEventListener('click',send);$('nick').addEventListener('input',links);$('pid').addEventListener('input',links);
