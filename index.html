@@ -224,6 +224,24 @@ nav a::before{font-size:15px}
 .admin-order-prize select{background:#0c0c12;color:var(--gold);border:1px solid var(--line);border-radius:10px;padding:9px}
 @media(max-width:720px){.admin-tabs{top:68px;gap:6px;padding:7px}.admin-tabs button{font-size:11px;padding:9px 10px}.case-reel-card{width:90px;height:88px;font-size:19px}.case-stage{margin-top:24px}}
 
+
+.owner-avatar,.support-avatar{display:grid;place-items:center;flex:none;color:#211500;font:900 14px Unbounded,sans-serif;background:radial-gradient(circle at 30% 20%,#fff8d7 0,#ffd45b 32%,#a95d00 78%);border:2px solid #ffe6a3;box-shadow:0 0 18px #ffbd3c66;letter-spacing:-1px}
+.owner-avatar{width:56px;height:56px;border-radius:16px;font-size:16px}
+.admin-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.admin-head .profile{margin:0;padding:8px 12px}
+.support-toggle{position:fixed;left:16px;bottom:18px;z-index:20;display:flex;align-items:center;gap:9px;padding:9px 15px 9px 9px;border:1px solid #ffcf65;border-radius:999px;background:linear-gradient(135deg,#21190b,#11111a);color:#ffe3a0;font:800 12px Manrope;box-shadow:0 8px 30px #0009;cursor:pointer}
+.support-avatar{width:38px;height:38px;border-radius:50%;font-size:12px}
+.support-panel{position:fixed;left:16px;bottom:76px;width:min(360px,calc(100vw - 32px));height:min(490px,calc(100dvh - 110px));z-index:21;display:flex;flex-direction:column;overflow:hidden;border:1px solid #bd8c35;border-radius:20px;background:#11111a;box-shadow:0 18px 55px #000b}
+.support-panel[hidden]{display:none}
+.support-head{display:flex;align-items:center;gap:10px;padding:12px;background:linear-gradient(110deg,#35250b,#17131e);border-bottom:1px solid #44351e}
+.support-head span:nth-child(2){flex:1}.support-head b,.support-head small{display:block}.support-head b{font:800 11px Unbounded;color:#ffcf65}.support-head small{font-size:11px;color:#aaa}
+.support-head button{border:0;background:transparent;color:#fff;font-size:26px;cursor:pointer}
+.support-messages{flex:1;overflow:auto;padding:12px;font-size:13px;color:#ddd;display:flex;flex-direction:column;gap:8px}
+.support-msg{max-width:88%;padding:9px 11px;border-radius:13px;background:#242431;overflow-wrap:anywhere}.support-msg.mine{align-self:flex-end;background:#4b3612;color:#fff0c8}.support-msg small{display:block;opacity:.65;font-size:10px;margin-top:3px}
+.support-form{display:flex;gap:7px;padding:10px;border-top:1px solid #34313c}.support-form input{flex:1;min-width:0;background:#09090e;color:white;border:1px solid #45404b;border-radius:11px;padding:10px}.support-form button{width:42px;border:0;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--gold2));font-weight:900;cursor:pointer}
+.support-admin-threads{max-height:105px;overflow:auto;border-top:1px solid #34313c;padding:6px;display:flex;gap:5px;flex-wrap:wrap}.support-admin-threads button{font-size:10px;background:#282331;color:#ffe0a0;border:1px solid #51402a;border-radius:8px;padding:6px;cursor:pointer}
+@media(max-width:480px){.support-toggle{left:10px;bottom:12px}.support-panel{left:10px;bottom:66px;width:calc(100vw - 20px)}}
+
 </style>
 </head>
 <body>
@@ -384,6 +402,7 @@ nav a::before{font-size:15px}
 <input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30">
 <input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды">
 </div>
+<p class="muted" style="margin:10px 0;color:#55d6a5">Комиссия SaidBid GOLD — 0%. Мы не удерживаем часть вывода: к отправке — вся запрошенная сумма.</p>
 <button class="btn" id="withdrawBtn">Запросить вывод</button>
 <h3 style="margin:22px 0 10px">Мои заявки</h3>
 <div id="myWithdrawals" class="muted">Загрузка...</div>
@@ -395,7 +414,7 @@ nav a::before{font-size:15px}
 </div>
 
 <div class="card" id="adminBox" style="margin-top:18px" hidden>
-<h3>🛡 Админ-панель SaidBid GOLD</h3>
+<div class="admin-head"><div class="profile"><span class="avatar owner-avatar">SB</span><span><strong>SAIDBID • OWNER</strong><small>Главный администратор</small></span></div><button class="btn ghost" id="adminLogoutBtn" type="button">Выйти из админки</button></div><h3>🛡 Админ-панель SaidBid GOLD</h3>
 <p class="muted" style="margin:8px 0 16px">Разделы отдельно — больше не нужно листать всю страницу вниз.</p>
 <div class="grid" style="margin-bottom:18px">
 <div class="bonus-card"><small>Всего заказов</small><div class="bonus-value" id="statOrders">0</div></div>
@@ -426,12 +445,19 @@ nav a::before{font-size:15px}
 <footer><div class="wrap muted">© SaidBid Gold. <span style="color:#22c55e;">Официальный магазин</span> в Standoff 2 <span style="color:#22c55e;">✔</span></div></footer>
 <a class="btn cartbar" id="bar" href="#cart" hidden></a>
 <div id="toast" role="status"></div>
+<button id="supportToggle" class="support-toggle" type="button" aria-label="Чат с главным администратором"><span class="support-avatar">SB</span><span>Чат с админом</span></button>
+<section id="supportPanel" class="support-panel" aria-label="Чат с главным администратором" hidden>
+ <header class="support-head"><span class="support-avatar">SB</span><span><b>SAIDBID • OWNER</b><small>Главный администратор</small></span><button id="supportClose" type="button" aria-label="Закрыть чат">×</button></header>
+ <div id="supportMessages" class="support-messages">Войди в аккаунт, чтобы написать администратору.</div>
+ <div id="supportAdminThreads" class="support-admin-threads" hidden></div>
+ <form id="supportForm" class="support-form"><input id="supportInput" maxlength="1000" placeholder="Напиши сообщение..." autocomplete="off"><button type="submit">➤</button></form>
+</section>
 
 <script type="module">
   
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,serverTimestamp,getDoc,runTransaction} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import {getFirestore,collection,addDoc,query,where,orderBy,onSnapshot,doc,updateDoc,serverTimestamp,getDoc,runTransaction,limit} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
 if(!window.__saidbidFallbackActive){
 
@@ -470,6 +496,41 @@ let adminOrdersCache=[];
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n||0).toLocaleString('ru-RU');
   const emailKey=user=>String(user?.email||'').trim().toLowerCase();
+const supportToggle=$('supportToggle'),supportPanel=$('supportPanel'),supportMessages=$('supportMessages'),supportForm=$('supportForm'),supportInput=$('supportInput'),supportThreads=$('supportAdminThreads');
+let supportTargetUid=null,stopSupportMessages=null,stopSupportThreads=null;
+supportToggle.addEventListener('click',()=>{supportPanel.hidden=!supportPanel.hidden;if(!supportPanel.hidden)startSupportChat();});
+$('supportClose').addEventListener('click',()=>supportPanel.hidden=true);
+function stopSupport(){if(stopSupportMessages){stopSupportMessages();stopSupportMessages=null;}if(stopSupportThreads){stopSupportThreads();stopSupportThreads=null;}}
+function startSupportChat(){
+ stopSupport();
+ if(!currentUser){supportMessages.textContent='Сначала войди в аккаунт, чтобы написать главному администратору.';supportForm.hidden=true;supportThreads.hidden=true;return;}
+ supportForm.hidden=false;
+ const isAdmin=currentUser.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ supportThreads.hidden=!isAdmin;
+ if(!isAdmin){supportTargetUid=currentUser.uid;listenSupportThread(currentUser.uid);return;}
+ supportMessages.textContent='Выбери диалог покупателя ниже.';
+ const q=query(collection(db,'supportMessages'),orderBy('createdAt','desc'),limit(100));
+ stopSupportThreads=onSnapshot(q,snap=>{
+  const ids=[...new Set(snap.docs.map(d=>d.data().uid).filter(Boolean))];
+  supportThreads.innerHTML=ids.map(uid=>`<button type="button" data-support-uid="${uid}">Диалог · ${uid.slice(0,7)}</button>`).join('')||'Пока сообщений нет.';
+ },e=>{console.error(e);supportMessages.textContent='Не удалось загрузить список диалогов. Проверь правила Firestore.';});
+}
+function listenSupportThread(uid){
+ if(stopSupportMessages){stopSupportMessages();stopSupportMessages=null;}
+ supportTargetUid=uid;
+ const q=query(collection(db,'supportMessages'),where('uid','==',uid),orderBy('createdAt','asc'),limit(100));
+ stopSupportMessages=onSnapshot(q,snap=>{
+  supportMessages.innerHTML=snap.docs.map(d=>{const m=d.data();const mine=m.senderUid===currentUser.uid;return `<div class="support-msg ${mine?'mine':''}">${escapeHtml(m.text||'')}<small>${mine?'Вы':(m.senderEmail===ADMIN_EMAIL?'Главный администратор':'Покупатель')}</small></div>`;}).join('')||'Пока сообщений нет. Напиши первое сообщение!';supportMessages.scrollTop=supportMessages.scrollHeight;
+ },e=>{console.error(e);supportMessages.textContent='Чат пока недоступен. Нужно настроить правила Firestore для supportMessages.';});
+}
+supportThreads.addEventListener('click',e=>{const b=e.target.closest('[data-support-uid]');if(b&&currentUser?.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase())listenSupportThread(b.dataset.supportUid);});
+supportForm.addEventListener('submit',async e=>{e.preventDefault();const textValue=supportInput.value.trim();if(!textValue||!currentUser)return;
+ const isAdmin=currentUser.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();const uid=isAdmin?supportTargetUid:currentUser.uid;
+ if(!uid){toast('Сначала выбери диалог покупателя');return;}
+ try{await addDoc(collection(db,'supportMessages'),{uid,text:textValue,senderUid:currentUser.uid,senderEmail:currentUser.email||'',createdAt:serverTimestamp()});supportInput.value='';}
+ catch(err){console.error(err);toast('Сообщение не отправлено. Проверь правила Firestore.');}
+});
+
 
 const P={
 pass:{name:'Gold Pass',price:1000},
@@ -953,6 +1014,8 @@ uid:currentUser.uid,
 email:currentUser.email||'',
 playerId,
 amount,
+commission:0,
+payoutAmount:amount,
 status:'pending',
 createdAt:serverTimestamp()
 });
@@ -984,7 +1047,9 @@ return `<div class="order-card">
 Покупатель: ${escapeHtml(w.email||'—')}<br>
 UID: ${escapeHtml(w.uid)}<br>
 Игровой ID: ${escapeHtml(w.playerId)}<br>
-Количество: <b>${fmt(Number(w.amount)||0)} голды</b>
+Количество: <b>${fmt(Number(w.amount)||0)} голды</b><br>
+Комиссия магазина: <b>0%</b><br>
+К отправке покупателю: <b>${fmt(Number(w.payoutAmount??w.amount)||0)} голды</b>
 </div>
 ${actions}
 </div>`;
@@ -1163,7 +1228,7 @@ tx.set(historyRef,{
 uid:w.uid,
 email:walletEmail,
 amount:-w.amount,
-reason:'Вывод бонусной голды',
+reason:'Вывод бонусной голды — комиссия магазина 0%',
 withdrawalId:id,
 admin:currentUser.email,
 createdAt:serverTimestamp()
@@ -1327,6 +1392,8 @@ $('registerBtn').disabled=false;
 }
 });
 
+$('adminLogoutBtn').addEventListener('click',async()=>{try{await signOut(auth);toast('Вы вышли из админ-панели');location.hash='#home';}catch(e){console.error(e);toast('Ошибка выхода: '+e.message);}});
+
 $('logoutBtn').addEventListener('click',async()=>{
 try{
 await signOut(auth);
@@ -1342,6 +1409,7 @@ toast('Не удалось выйти: '+e.message);
 
 onAuthStateChanged(auth,user=>{
 currentUser=user;
+if(!supportPanel.hidden)startSupportChat();
 
 const isAdmin=!!user&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
 $('authBox').hidden=!!user;
