@@ -242,6 +242,7 @@ nav a::before{font-size:15px}
 .support-admin-threads{max-height:105px;overflow:auto;border-top:1px solid #34313c;padding:6px;display:flex;gap:5px;flex-wrap:wrap}.support-admin-threads button{font-size:10px;background:#282331;color:#ffe0a0;border:1px solid #51402a;border-radius:8px;padding:6px;cursor:pointer}
 @media(max-width:480px){.support-toggle{left:10px;bottom:12px}.support-panel{left:10px;bottom:66px;width:calc(100vw - 20px)}}
 
+.account-sections{display:grid;gap:14px;margin-top:18px}.account-section{margin:0}.account-section>h3{margin-bottom:6px}.account-section>.muted{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -395,22 +396,13 @@ nav a::before{font-size:15px}
 <div class="card" id="userBox" hidden>
 <div class="profile"><span class="avatar">SB</span><span><strong id="userEmail">Аккаунт</strong><small id="userRole">Покупатель SaidBid GOLD</small></span></div>
 <div class="bonus-card"><h3>🎁 Бонусный кошелёк</h3><div class="bonus-value"><span id="bonusBalance">0</span> голды</div><p class="muted" id="bonusProgress">Подтверждённые покупки учитываются в прогрессе бонусов.</p></div>
-<div class="card" style="margin-top:16px">
-<h3>💸 Вывод бонусной голды</h3>
-<p class="muted" style="margin:8px 0">Укажи свой игровой ID и количество голды.</p>
-<div class="fields">
-<input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30">
-<input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды">
-</div>
-<p class="muted" style="margin:10px 0;color:#55d6a5">Комиссия SaidBid GOLD — 0%. Мы не удерживаем часть вывода: к отправке — вся запрошенная сумма.</p>
-<button class="btn" id="withdrawBtn">Запросить вывод</button>
-<h3 style="margin:22px 0 10px">Мои заявки</h3>
-<div id="myWithdrawals" class="muted">Загрузка...</div>
-<h3 style="margin:22px 0 10px">История кошелька</h3>
-<div id="myWalletHistory" class="muted">Загрузка...</div>
+<div class="account-sections">
+<div class="card account-section"><h3>🆕 Новые заказы</h3><p class="muted">Заявки, которые ещё проверяются или находятся в работе.</p><div id="myNewOrders" class="muted">Загрузка…</div></div>
+<div class="card account-section"><h3>📚 История заказов</h3><p class="muted">Завершённые и отменённые заказы.</p><div id="myOrderHistory" class="muted">Загрузка…</div></div>
+<div class="card account-section"><h3>💸 Кошелёк и вывод</h3><p class="muted" style="margin:8px 0">Комиссия SaidBid GOLD за вывод — 0%.</p><div class="fields"><input id="withdrawPlayerId" placeholder="ID Standoff 2" maxlength="30"><input id="withdrawAmount" type="number" min="1" step="1" placeholder="Количество голды"></div><button class="btn" id="withdrawBtn">Запросить вывод</button><h3 style="margin:20px 0 10px">Заявки на вывод</h3><div id="myWithdrawals" class="muted">Загрузка…</div><h3 style="margin:20px 0 10px">История кошелька</h3><div id="myWalletHistory" class="muted">Загрузка…</div></div>
 </div>
 <div class="row"><button class="btn ghost" id="logoutBtn">Выйти</button></div>
-<h3 style="margin:26px 0 12px">Мои заказы</h3><div id="myOrders" class="muted">Загрузка заказов…</div>
+<div id="myOrders" hidden></div>
 </div>
 
 <div class="card" id="adminBox" style="margin-top:18px" hidden>
@@ -898,6 +890,14 @@ const prize=Number(card?.querySelector('[data-case-prize]')?.value||0);
 if(select)changeOrderStatus(id,select.value,prize);
 });
 
+
+function renderMyOrderSections(){
+ const active=myOrdersCache.filter(o=>o.status==='pending'||o.status==='processing');
+ const history=myOrdersCache.filter(o=>o.status==='done'||o.status==='cancelled');
+ $('myNewOrders').innerHTML=active.map(o=>renderOrderCard(o.id,o)).join('')||'<p class="muted">Новых заявок пока нет.</p>';
+ $('myOrderHistory').innerHTML=history.map(o=>renderOrderCard(o.id,o)).join('')||'<p class="muted">История заказов пока пуста.</p>';
+}
+
 function watchUserData(user){
 if(stopMyOrders)stopMyOrders();
 
@@ -906,7 +906,7 @@ const ordersQuery=query(collection(db,'orders'),where('uid','==',user.uid),order
 stopMyOrders=onSnapshot(ordersQuery,snap=>{
 const docs=[...snap.docs].sort((a,b)=>(b.data().createdAt?.seconds||0)-(a.data().createdAt?.seconds||0));
 myOrdersCache=docs.map(d=>({id:d.id,...d.data()}));
-$('myOrders').innerHTML=myOrdersCache.map(o=>renderOrderCard(o.id,o)).join('')||'<p class="muted">Заказов пока нет. Оформи первую покупку!</p>';
+renderMyOrderSections();
 renderCasesPage();
 },err=>{
 $('myOrders').textContent='Не удалось загрузить заказы. Проверь правила Firestore.';
@@ -1014,8 +1014,6 @@ uid:currentUser.uid,
 email:currentUser.email||'',
 playerId,
 amount,
-commission:0,
-payoutAmount:amount,
 status:'pending',
 createdAt:serverTimestamp()
 });
@@ -1043,14 +1041,7 @@ const actions=admin&&w.status==='pending'?`
 return `<div class="order-card">
 <div class="order-head"><b>Заявка #${id.slice(0,8)}</b><span class="status ${w.status==='done'?'done':w.status==='rejected'?'cancel':''}">${withdrawalLabel(w.status)}</span></div>
 <div class="muted">${dateText(w.createdAt)}</div>
-<div style="margin-top:8px">
-Покупатель: ${escapeHtml(w.email||'—')}<br>
-UID: ${escapeHtml(w.uid)}<br>
-Игровой ID: ${escapeHtml(w.playerId)}<br>
-Количество: <b>${fmt(Number(w.amount)||0)} голды</b><br>
-Комиссия магазина: <b>0%</b><br>
-К отправке покупателю: <b>${fmt(Number(w.payoutAmount??w.amount)||0)} голды</b>
-</div>
+<div style="margin-top:8px">${admin?`Покупатель: ${escapeHtml(w.email||'—')}<br>UID: ${escapeHtml(w.uid)}<br>`:''}Игровой ID: ${escapeHtml(w.playerId)}<br>Количество: <b>${fmt(Number(w.amount)||0)} голды</b>${!admin?'<br><span class="muted">Комиссия магазина: 0%</span>':''}</div>
 ${actions}
 </div>`;
 }
@@ -1228,7 +1219,7 @@ tx.set(historyRef,{
 uid:w.uid,
 email:walletEmail,
 amount:-w.amount,
-reason:'Вывод бонусной голды — комиссия магазина 0%',
+reason:'Вывод бонусной голды',
 withdrawalId:id,
 admin:currentUser.email,
 createdAt:serverTimestamp()
